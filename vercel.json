@@ -1,1 +1,1 @@
-{"outputDirectory":"public","functions":{"api/audit.mjs":{"maxDuration":300},"api/check.mjs":{"maxDuration":60},"api/transcribe.mjs":{"maxDuration":60}}}
+{"rewrites":[{"source":"/eval","destination":"/eval.html"},{"source":"/demo","destination":"/demo.html"}],"outputDirectory":"public","functions":{"api/audit.mjs":{"maxDuration":300},"api/check.mjs":{"maxDuration":60},"api/transcribe.mjs":{"maxDuration":60}}}

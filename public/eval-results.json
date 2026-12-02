@@ -1,0 +1,4781 @@
+{
+  "started": "2026-12-02T10:20:28.376Z",
+  "prices": {
+    "nvidia/Nemotron-3_5-Lightning": [
+      0.06,
+      0.03,
+      0.24
+    ],
+    "nvidia/nemotron-3-super-120b-a12b": [
+      0.3,
+      0.06,
+      0.9
+    ],
+    "openai/gpt-oss-120b": [
+      0.15,
+      0.1,
+      0.6
+    ]
+  },
+  "priceSources": [
+    "https://nebius.com/models/nvidia/Nemotron-3_5-Lightning",
+    "https://nebius.com/models/nvidia/nemotron-3-super-120b-a12b",
+    "https://nebius.com/models/openai/gpt-oss-120b"
+  ],
+  "rows": [
+    {
+      "text": "Venus is hotter than Mercury.",
+      "expected": "wahr",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "Venus is hotter than Mercury.",
+          "verdict": "Supported",
+          "urteil": "wahr",
+          "explanation": "The cited source states that Venus has an average surface temperature of about 464 °C, which is higher than Mercury's average temperature (around 167 °C), confirming that Venus is hotter than Mercury.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "average surface temperature ~464°c, the highest of any planet",
+          "url": "https://imd-explorer.up.railway.app/jobs/2c03dfc4-5259-4523-8a30-a459de661d24?panel=all",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "wahr",
+      "validCitation": true,
+      "latencyMs": 4659,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 82,
+            "prompt_tokens": 135,
+            "total_tokens": 217,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 57,
+            "prompt_tokens": 159,
+            "total_tokens": 216,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 80
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 297,
+            "prompt_tokens": 1266,
+            "total_tokens": 1563,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        }
+      ],
+      "usd": 0.0004852
+    },
+    {
+      "text": "Apollo 11 landed on the Moon in July 1969.",
+      "expected": "wahr",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "Apollo 11 landed on the Moon in July 1969.",
+          "verdict": "Supported",
+          "urteil": "wahr",
+          "explanation": "Die angegebenen Quellen bestätigen, dass die Mondlandung von Apollo 11 im Juli 1969 stattfand (genau am 20. Juli 1969).",
+          "model": "openai/gpt-oss-120b",
+          "quote": "Apollo 11 landed in the Sea of Tranquility (Mare Tranquillitatis) on the Moon on July 20, 1969.",
+          "url": "https://orbitcodex.com/knowledge-base/apollo-11-moon-landing",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "wahr",
+      "validCitation": true,
+      "latencyMs": 7366,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 141,
+            "prompt_tokens": 141,
+            "total_tokens": 282,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 87,
+            "prompt_tokens": 165,
+            "total_tokens": 252,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 80
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 206,
+            "prompt_tokens": 1476,
+            "total_tokens": 1682,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        }
+      ],
+      "usd": 0.0005172999999999999
+    },
+    {
+      "text": "The Berlin Wall opened on 9 November 1989.",
+      "expected": "wahr",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "The Berlin Wall opened on 9 November 1989.",
+          "verdict": "Supported",
+          "urteil": "wahr",
+          "explanation": "All provided sources state that the Berlin Wall was opened on 9 November 1989, matching the historical record of the GDR's announcement and the subsequent opening of border crossings that night.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "East German officials open the Berlin Wall on November 9, 1989",
+          "url": "https://www.history.com/this-day-in-history/november-9/east-germany-opens-the-berlin-wall",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "wahr",
+      "validCitation": true,
+      "latencyMs": 5099,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 128,
+            "prompt_tokens": 140,
+            "total_tokens": 268,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 66,
+            "prompt_tokens": 164,
+            "total_tokens": 230,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 144
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 329,
+            "prompt_tokens": 1076,
+            "total_tokens": 1405,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        }
+      ],
+      "usd": 0.0005072
+    },
+    {
+      "text": "Ottawa is the capital of Canada.",
+      "expected": "wahr",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "Ottawa is the capital of Canada.",
+          "verdict": "Supported",
+          "urteil": "wahr",
+          "explanation": "The second source explicitly states that Ottawa is the official capital of Canada, confirming the claim.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "Ottawa is the official capital of Canada",
+          "url": "https://myenglishpages.com/countries-canada-ottawa",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "wahr",
+      "validCitation": true,
+      "latencyMs": 4081,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 85,
+            "prompt_tokens": 136,
+            "total_tokens": 221,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 66,
+            "prompt_tokens": 160,
+            "total_tokens": 226,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 80
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 283,
+            "prompt_tokens": 808,
+            "total_tokens": 1091,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        }
+      ],
+      "usd": 0.00041559999999999996
+    },
+    {
+      "text": "Venus is hotter than Mercury.",
+      "expected": "wahr",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "Venus is hotter than Mercury.",
+          "verdict": "Supported",
+          "urteil": "wahr",
+          "explanation": "Multiple sources confirm Venus has a higher average surface temperature than Mercury due to its thick CO2 atmosphere and runaway greenhouse effect, despite Mercury being closer to the Sun.",
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "quote": "Venus is hotter than Mercury, even though Mercury is closer to the Sun.",
+          "url": "https://www.sciencenewstoday.org/mercury-vs-venus-which-planet-is-hotter-and-why",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "wahr",
+      "validCitation": true,
+      "latencyMs": 49086,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 585,
+            "prompt_tokens": 83,
+            "total_tokens": 668,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 569,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 83
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 147,
+            "prompt_tokens": 338,
+            "total_tokens": 485,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 338
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 1214,
+            "prompt_tokens": 1495,
+            "total_tokens": 2709,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 1131,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1495
+          }
+        }
+      ],
+      "usd": 0.000582
+    },
+    {
+      "text": "Apollo 11 landed on the Moon in July 1969.",
+      "expected": "wahr",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "Apollo 11 landed on the Moon in July 1969.",
+          "verdict": "Supported",
+          "urteil": "wahr",
+          "explanation": "The claim is directly supported by multiple provided sources confirming Apollo 11's lunar landing in July 1969.",
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "quote": "20 July 1969: Lunar landing in the Sea of Tranquility",
+          "url": "https://en.alegsaonline.com/art/4902",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "wahr",
+      "validCitation": true,
+      "latencyMs": 56598,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 704,
+            "prompt_tokens": 92,
+            "total_tokens": 796,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 679,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 92
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 204,
+            "prompt_tokens": 347,
+            "total_tokens": 551,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 347
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 1535,
+            "prompt_tokens": 1425,
+            "total_tokens": 2960,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 1457,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1425
+          }
+        }
+      ],
+      "usd": 0.00069816
+    },
+    {
+      "text": "The Pacific Ocean is Earth's largest ocean.",
+      "expected": "wahr",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "The Pacific Ocean is Earth's largest ocean.",
+          "verdict": "Supported",
+          "urteil": "wahr",
+          "explanation": "All provided sources state that the Pacific Ocean is the largest of Earth's oceans, confirming the claim.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "The Pacific Ocean is the largest ocean on Earth",
+          "url": "https://www.ebsco.com/research-starters/environmental-sciences/pacific-ocean",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "wahr",
+      "validCitation": true,
+      "latencyMs": 3905,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 88,
+            "prompt_tokens": 136,
+            "total_tokens": 224,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 59,
+            "prompt_tokens": 160,
+            "total_tokens": 219,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 80
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 182,
+            "prompt_tokens": 1337,
+            "total_tokens": 1519,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        }
+      ],
+      "usd": 0.00043194999999999996
+    },
+    {
+      "text": "Ottawa is the capital of Canada.",
+      "expected": "wahr",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "Ottawa is the capital of Canada.",
+          "verdict": "Supported",
+          "urteil": "wahr",
+          "explanation": "Ottawa is consistently identified as Canada's capital across all provided sources.",
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "quote": "Ottawa is the capital of Canada",
+          "url": "https://geographypin.com/capital-of-canada-ottawa",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "wahr",
+      "validCitation": true,
+      "latencyMs": 47722,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 688,
+            "prompt_tokens": 84,
+            "total_tokens": 772,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 671,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 84
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 158,
+            "prompt_tokens": 339,
+            "total_tokens": 497,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 19,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 339
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 1041,
+            "prompt_tokens": 969,
+            "total_tokens": 2010,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 984,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 969
+          }
+        }
+      ],
+      "usd": 0.0005364
+    },
+    {
+      "text": "The 2016 Summer Olympics were held in Rio de Janeiro.",
+      "expected": "wahr",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "The 2016 Summer Olympics were held in Rio de Janeiro.",
+          "verdict": "Supported",
+          "urteil": "wahr",
+          "explanation": "Die Quelle bestätigt, dass die Olympischen Sommerspiele 2016 in Rio de Janeiro stattfanden.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "held from 5 to 21 August 2016 in Rio de Janeiro, Brazil",
+          "url": "https://en.wikipedia.org/wiki/2016_Summer_Olympics",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "wahr",
+      "validCitation": true,
+      "latencyMs": 3845,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 100,
+            "prompt_tokens": 141,
+            "total_tokens": 241,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 68,
+            "prompt_tokens": 165,
+            "total_tokens": 233,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 80
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 204,
+            "prompt_tokens": 1372,
+            "total_tokens": 1576,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        }
+      ],
+      "usd": 0.00046449999999999996
+    },
+    {
+      "text": "The Berlin Wall opened on 9 November 1989.",
+      "expected": "wahr",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "The Berlin Wall opened on 9 November 1989.",
+          "verdict": "Supported",
+          "urteil": "wahr",
+          "explanation": "The claim is directly supported by the provided historical sources.",
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "quote": "East German officials open the Berlin Wall on November 9, 1989",
+          "url": "https://www.history.com/this-day-in-history/november-9/east-germany-opens-the-berlin-wall",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "wahr",
+      "validCitation": true,
+      "latencyMs": 65854,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 701,
+            "prompt_tokens": 89,
+            "total_tokens": 790,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 679,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 89
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 187,
+            "prompt_tokens": 344,
+            "total_tokens": 531,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 344
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 1759,
+            "prompt_tokens": 1123,
+            "total_tokens": 2882,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 1697,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1123
+          }
+        }
+      ],
+      "usd": 0.00072864
+    },
+    {
+      "text": "Antarctica is Earth's driest continent.",
+      "expected": "wahr",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "Antarctica is Earth's driest continent.",
+          "verdict": "Supported",
+          "urteil": "wahr",
+          "explanation": "The cited source states that Antarctica has the lowest average precipitation of any continent, confirming it is the driest continent on Earth.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "With an average precipitation of 50 millimetres (2 inches) water equivalent per annum, decreasing to lower values farther inland, the driest continent is Antarctica.",
+          "url": "https://www.studycountry.com/wiki/what-is-the-average-precipitation-in-antarctica",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "wahr",
+      "validCitation": true,
+      "latencyMs": 5742,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 91,
+            "prompt_tokens": 137,
+            "total_tokens": 228,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 112
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 66,
+            "prompt_tokens": 161,
+            "total_tokens": 227,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 80
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 352,
+            "prompt_tokens": 1235,
+            "total_tokens": 1587,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        }
+      ],
+      "usd": 0.00052255
+    },
+    {
+      "text": "The United Nations was founded in 1945.",
+      "expected": "wahr",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "The United Nations was founded in 1945.",
+          "verdict": "Supported",
+          "urteil": "wahr",
+          "explanation": "All provided sources state that the UN was founded in 1945, confirming the claim.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "The United Nations was founded in 1945",
+          "url": "https://reigncreativellc.com/blog/founding-of-the-united-nations",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "wahr",
+      "validCitation": true,
+      "latencyMs": 4900,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 91,
+            "prompt_tokens": 138,
+            "total_tokens": 229,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 64,
+            "prompt_tokens": 162,
+            "total_tokens": 226,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 80
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 211,
+            "prompt_tokens": 1093,
+            "total_tokens": 1304,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        }
+      ],
+      "usd": 0.00041815
+    },
+    {
+      "text": "The Pacific Ocean is Earth's largest ocean.",
+      "expected": "wahr",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "The Pacific Ocean is Earth's largest ocean.",
+          "verdict": "Supported",
+          "urteil": "wahr",
+          "explanation": "The claim is directly supported by the provided sources, all of which identify the Pacific Ocean as the largest ocean on Earth.",
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "quote": "The Pacific Ocean is the largest ocean on Earth",
+          "url": "https://www.ebsco.com/research-starters/environmental-sciences/pacific-ocean",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "wahr",
+      "validCitation": true,
+      "latencyMs": 42093,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 583,
+            "prompt_tokens": 84,
+            "total_tokens": 667,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 566,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 84
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 163,
+            "prompt_tokens": 339,
+            "total_tokens": 502,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 339
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 1145,
+            "prompt_tokens": 1454,
+            "total_tokens": 2599,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 1078,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1454
+          }
+        }
+      ],
+      "usd": 0.00056646
+    },
+    {
+      "text": "The 2016 Summer Olympics were held in Rio de Janeiro.",
+      "expected": "wahr",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "The 2016 Summer Olympics were held in Rio de Janeiro.",
+          "verdict": "Supported",
+          "urteil": "wahr",
+          "explanation": "The claim is directly confirmed by the provided source material.",
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "quote": "in Rio de Janeiro, Brazil",
+          "url": "https://en.wikipedia.org/wiki/2016_Summer_Olympics",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "wahr",
+      "validCitation": true,
+      "latencyMs": 51620,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 686,
+            "prompt_tokens": 90,
+            "total_tokens": 776,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 663,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 90
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 207,
+            "prompt_tokens": 345,
+            "total_tokens": 552,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 345
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 1144,
+            "prompt_tokens": 1118,
+            "total_tokens": 2262,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 1093,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1118
+          }
+        }
+      ],
+      "usd": 0.0005820599999999999
+    },
+    {
+      "text": "A light-year is a unit of distance.",
+      "expected": "wahr",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "A light-year is a unit of distance.",
+          "verdict": "Supported",
+          "urteil": "wahr",
+          "explanation": "Alle angegebenen Quellen definieren das Lichtjahr eindeutig als eine Einheit der Länge bzw. des Abstandes, nicht als Zeiteinheit.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "A light-year is a unit of distance",
+          "url": "https://study.com/academy/lesson/light-year-definition-lesson-quiz.html",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "wahr",
+      "validCitation": true,
+      "latencyMs": 2430,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 84,
+            "prompt_tokens": 137,
+            "total_tokens": 221,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 71,
+            "prompt_tokens": 161,
+            "total_tokens": 232,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 80
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 196,
+            "prompt_tokens": 1069,
+            "total_tokens": 1265,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        }
+      ],
+      "usd": 0.00040524999999999996
+    },
+    {
+      "text": "Beijing hosted the 2008 Summer Olympics.",
+      "expected": "wahr",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "Beijing hosted the 2008 Summer Olympics.",
+          "verdict": "Supported",
+          "urteil": "wahr",
+          "explanation": "All provided sources state that the 2008 Summer Olympics were held in Beijing, confirming the claim.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "Host City: | Beijing, China",
+          "url": "https://everything.explained.today/2008_Summer_Olympics",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "wahr",
+      "validCitation": true,
+      "latencyMs": 3955,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 91,
+            "prompt_tokens": 138,
+            "total_tokens": 229,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 60,
+            "prompt_tokens": 162,
+            "total_tokens": 222,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 80
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 204,
+            "prompt_tokens": 1143,
+            "total_tokens": 1347,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        }
+      ],
+      "usd": 0.00041904999999999997
+    },
+    {
+      "text": "Antarctica is Earth's driest continent.",
+      "expected": "wahr",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "Antarctica is Earth's driest continent.",
+          "verdict": "Supported",
+          "urteil": "wahr",
+          "explanation": "Multiple provided sources confirm Antarctica as the driest continent based on low annual precipitation, with source 1 explicitly stating it is the driest continent on Earth based on annual precipitation amounts.",
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "quote": "Antarctica is the driest continent on Earth",
+          "url": "http://www.scienceclarified.com/Al-As/Antarctica.html",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "wahr",
+      "validCitation": true,
+      "latencyMs": 71496,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 614,
+            "prompt_tokens": 85,
+            "total_tokens": 699,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 596,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 85
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 164,
+            "prompt_tokens": 340,
+            "total_tokens": 504,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 340
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 1587,
+            "prompt_tokens": 826,
+            "total_tokens": 2413,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 1506,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 826
+          }
+        }
+      ],
+      "usd": 0.00064266
+    },
+    {
+      "text": "The United Nations was founded in 1945.",
+      "expected": "wahr",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "The United Nations was founded in 1945.",
+          "verdict": "Supported",
+          "urteil": "wahr",
+          "explanation": "The claim is directly supported by the first source, which states the UN was founded in 1945, and all other provided sources corroborate a 1945 founding date.",
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "quote": "The United Nations was founded in 1945, but it was designed during the war.",
+          "url": "https://reigncreativellc.com/blog/founding-of-the-united-nations",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "wahr",
+      "validCitation": true,
+      "latencyMs": 63536,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 554,
+            "prompt_tokens": 87,
+            "total_tokens": 641,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 534,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 87
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 172,
+            "prompt_tokens": 342,
+            "total_tokens": 514,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 33,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 342
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 1452,
+            "prompt_tokens": 1000,
+            "total_tokens": 2452,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 1360,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1000
+          }
+        }
+      ],
+      "usd": 0.0006084599999999999
+    },
+    {
+      "text": "Mercury is the hottest planet in the solar system.",
+      "expected": "falsch",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "Mercury is the hottest planet in the solar system.",
+          "verdict": "Contradicted",
+          "urteil": "falsch",
+          "explanation": "Die bereitgestellten Quellen geben an, dass die Venus mit einer mittleren Oberflächentemperatur von etwa 464 °C die höchste Temperatur aller Planeten hat, während Merkur nur bis zu 430 °C am Tag erreicht und nachts stark abkühlt. Damit ist die Behauptung, Merkur sei der heißeste Planet, falsch.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "Venus is the hottest planet in our solar system.",
+          "url": "https://darkcosmicinsights.com/what-is-the-hottest-planet",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "falsch",
+      "validCitation": true,
+      "latencyMs": 4488,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 102,
+            "prompt_tokens": 139,
+            "total_tokens": 241,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 112
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 98,
+            "prompt_tokens": 163,
+            "total_tokens": 261,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 80
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 267,
+            "prompt_tokens": 1742,
+            "total_tokens": 2009,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        }
+      ],
+      "usd": 0.000574
+    },
+    {
+      "text": "Sydney is the capital of Australia.",
+      "expected": "falsch",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "Sydney is the capital of Australia.",
+          "verdict": "Contradicted",
+          "urteil": "falsch",
+          "explanation": "The claim that Sydney is the capital of Australia is incorrect; the national capital is Canberra, while Sydney is only the capital of the state of New South Wales.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "The only correct answer to “what is the capital of Australia” is Canberra.",
+          "url": "https://newsnative.org/blog/what-is-capital-of-australia",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "falsch",
+      "validCitation": true,
+      "latencyMs": 5201,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 81,
+            "prompt_tokens": 135,
+            "total_tokens": 216,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 60,
+            "prompt_tokens": 159,
+            "total_tokens": 219,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 80
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 286,
+            "prompt_tokens": 992,
+            "total_tokens": 1278,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        }
+      ],
+      "usd": 0.00043870000000000004
+    },
+    {
+      "text": "A light-year is a unit of distance.",
+      "expected": "wahr",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "A light-year is a unit of distance.",
+          "verdict": "Supported",
+          "urteil": "wahr",
+          "explanation": "The claim is directly supported by the provided sources, which consistently define a light-year as a unit of distance.",
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "quote": "A light-year is a unit of distance, used in astronomy",
+          "url": "https://study.com/academy/lesson/light-year-definition-lesson-quiz.html",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "wahr",
+      "validCitation": true,
+      "latencyMs": 65862,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 557,
+            "prompt_tokens": 84,
+            "total_tokens": 641,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 540,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 84
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 173,
+            "prompt_tokens": 339,
+            "total_tokens": 512,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 38,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 339
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 1700,
+            "prompt_tokens": 1082,
+            "total_tokens": 2782,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 1632,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1082
+          }
+        }
+      ],
+      "usd": 0.0006735
+    },
+    {
+      "text": "Beijing hosted the 2008 Summer Olympics.",
+      "expected": "wahr",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "Beijing hosted the 2008 Summer Olympics.",
+          "verdict": "Supported",
+          "urteil": "wahr",
+          "explanation": "The source material explicitly identifies Beijing as the host city of the 2008 Summer Olympics.",
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "quote": "Beijing, China",
+          "url": "https://everything.explained.today/2008_Summer_Olympics",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "wahr",
+      "validCitation": true,
+      "latencyMs": 46292,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 669,
+            "prompt_tokens": 87,
+            "total_tokens": 756,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 649,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 87
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 180,
+            "prompt_tokens": 342,
+            "total_tokens": 522,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 34,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 342
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 1593,
+            "prompt_tokens": 1607,
+            "total_tokens": 3200,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 1535,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1607
+          }
+        }
+      ],
+      "usd": 0.00070824
+    },
+    {
+      "text": "The Sun revolves around the Earth once a day.",
+      "expected": "falsch",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "The Sun revolves around the Earth once a day.",
+          "verdict": "Contradicted",
+          "urteil": "falsch",
+          "explanation": "The sources state that the Sun does not orbit the Earth; the daily apparent motion of the Sun is caused by Earth's rotation on its axis.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "the Sun does not revolve around the Earth",
+          "url": "https://factovermyth.com/debunking-myths-does-the-sun-revolve-around-the-earth-or-vice-versa",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "falsch",
+      "validCitation": true,
+      "latencyMs": 5012,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 104,
+            "prompt_tokens": 138,
+            "total_tokens": 242,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 97,
+            "prompt_tokens": 162,
+            "total_tokens": 259,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 144
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 456,
+            "prompt_tokens": 1348,
+            "total_tokens": 1804,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        }
+      ],
+      "usd": 0.0006278
+    },
+    {
+      "text": "The Eiffel Tower is located in Berlin.",
+      "expected": "falsch",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "The Eiffel Tower is located in Berlin.",
+          "verdict": "Contradicted",
+          "urteil": "falsch",
+          "explanation": "All provided sources state that the Eiffel Tower is in Paris, France, not in Berlin, so the claim is false.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "The Eiffel Tower stands on the Champ de Mars, 7th arrondissement, at 5 Avenue Anatole France, 75007 Paris.",
+          "url": "https://geographypin.com/eiffel-tower-location",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "falsch",
+      "validCitation": true,
+      "latencyMs": 3855,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 93,
+            "prompt_tokens": 136,
+            "total_tokens": 229,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 112
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 69,
+            "prompt_tokens": 160,
+            "total_tokens": 229,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 144
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 251,
+            "prompt_tokens": 1120,
+            "total_tokens": 1371,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        }
+      ],
+      "usd": 0.00044419999999999996
+    },
+    {
+      "text": "Sydney is the capital of Australia.",
+      "expected": "falsch",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "Sydney is the capital of Australia.",
+          "verdict": "Contradicted",
+          "urteil": "falsch",
+          "explanation": "The claim is contradicted by multiple sources identifying Canberra as Australia's capital.",
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "quote": "Canberra is the capital of Australia",
+          "url": "https://f4-mg.com/blog/what-is-the-capital-of-australia",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "falsch",
+      "validCitation": true,
+      "latencyMs": 26441,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 596,
+            "prompt_tokens": 82,
+            "total_tokens": 678,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 581,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 82
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 158,
+            "prompt_tokens": 337,
+            "total_tokens": 495,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 27,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 337
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 1664,
+            "prompt_tokens": 993,
+            "total_tokens": 2657,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 1607,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 993
+          }
+        }
+      ],
+      "usd": 0.00066504
+    },
+    {
+      "text": "Mercury is the hottest planet in the solar system.",
+      "expected": "falsch",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "Mercury is the hottest planet in the solar system.",
+          "verdict": "Contradicted",
+          "urteil": "falsch",
+          "explanation": "The claim that Mercury is the hottest planet is directly contradicted by all provided sources, which consistently identify Venus as the hottest planet due to its thick carbon dioxide atmosphere causing a runaway greenhouse effect, while Mercury has almost no atmosphere and loses heat to space.",
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "quote": "Venus is the hottest planet in our solar system.",
+          "url": "https://darkcosmicinsights.com/what-is-the-hottest-planet",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "falsch",
+      "validCitation": true,
+      "latencyMs": 45506,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 617,
+            "prompt_tokens": 88,
+            "total_tokens": 705,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 596,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 88
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 171,
+            "prompt_tokens": 343,
+            "total_tokens": 514,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 33,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 343
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 1418,
+            "prompt_tokens": 1627,
+            "total_tokens": 3045,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 1316,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1627
+          }
+        }
+      ],
+      "usd": 0.00065292
+    },
+    {
+      "text": "The 2012 Summer Olympics were held in Paris.",
+      "expected": "falsch",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "The 2012 Summer Olympics were held in Paris.",
+          "verdict": "Contradicted",
+          "urteil": "falsch",
+          "explanation": "Die Quellen belegen, dass die Olympischen Sommerspiele 2012 in London stattfanden, nicht in Paris.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "Host city: London, United Kingdom",
+          "url": "https://simple.wikipedia.org/wiki/2012_Summer_Olympics",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "falsch",
+      "validCitation": true,
+      "latencyMs": 4034,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 104,
+            "prompt_tokens": 139,
+            "total_tokens": 243,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 112
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 84,
+            "prompt_tokens": 163,
+            "total_tokens": 247,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 144
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 293,
+            "prompt_tokens": 1424,
+            "total_tokens": 1717,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 144
+            }
+          }
+        }
+      ],
+      "usd": 0.0005275
+    },
+    {
+      "text": "Sound travels through a perfect vacuum.",
+      "expected": "falsch",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "Sound travels through a perfect vacuum.",
+          "verdict": "Contradicted",
+          "urteil": "falsch",
+          "explanation": "All cited sources state that sound needs a material medium to propagate, and a perfect vacuum lacks such particles, so sound cannot travel through it.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "Sound cannot travel in a vacuum because there are no molecules or particles to carry the sound waves.",
+          "url": "https://gizmocleaning.com/can-sound-travel-in-vacuum",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "falsch",
+      "validCitation": true,
+      "latencyMs": 4753,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 84,
+            "prompt_tokens": 135,
+            "total_tokens": 219,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 74,
+            "prompt_tokens": 159,
+            "total_tokens": 233,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 144
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 262,
+            "prompt_tokens": 1267,
+            "total_tokens": 1529,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 144
+            }
+          }
+        }
+      ],
+      "usd": 0.0004685499999999999
+    },
+    {
+      "text": "The 2012 Summer Olympics were held in Paris.",
+      "expected": "falsch",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "The 2012 Summer Olympics were held in Paris.",
+          "verdict": "Contradicted",
+          "urteil": "falsch",
+          "explanation": "All provided sources confirm the 2012 Summer Olympics were held in London, United Kingdom, not Paris.",
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "quote": "London, Great Britain",
+          "url": "https://www.olympedia.org/editions/54",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "falsch",
+      "validCitation": true,
+      "latencyMs": 24523,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 829,
+            "prompt_tokens": 88,
+            "total_tokens": 917,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 808,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 88
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 191,
+            "prompt_tokens": 343,
+            "total_tokens": 534,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 43,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 343
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 1130,
+            "prompt_tokens": 1549,
+            "total_tokens": 2679,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 1068,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1549
+          }
+        }
+      ],
+      "usd": 0.0006348
+    },
+    {
+      "text": "The Eiffel Tower is located in Berlin.",
+      "expected": "falsch",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "The Eiffel Tower is located in Berlin.",
+          "verdict": "Contradicted",
+          "urteil": "falsch",
+          "explanation": "Die Wikipedia-Quelle gibt den Standort des Eiffelturms als 7. Arrondissement von Paris, Frankreich an, nicht Berlin.",
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "quote": "7th arrondissement of Paris, France",
+          "url": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "falsch",
+      "validCitation": true,
+      "latencyMs": 33418,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 569,
+            "prompt_tokens": 85,
+            "total_tokens": 654,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 551,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 85
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 173,
+            "prompt_tokens": 340,
+            "total_tokens": 513,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 32,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 340
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 1794,
+            "prompt_tokens": 1428,
+            "total_tokens": 3222,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 1708,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1428
+          }
+        },
+        {
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "usage": {
+            "completion_tokens": 356,
+            "prompt_tokens": 1428,
+            "total_tokens": 1784,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 288,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "created_cache_tokens": 0,
+              "multimodal_tokens": null
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1428
+          }
+        }
+      ],
+      "usd": 0.00146862
+    },
+    {
+      "text": "The Moon produces its own visible light.",
+      "expected": "falsch",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "The Moon produces its own visible light.",
+          "verdict": "Contradicted",
+          "urteil": "falsch",
+          "explanation": "Alle bereitgestellten Quellen erklären, dass der Mond kein eigenes sichtbares Licht erzeugt, sondern lediglich das Sonnenlicht reflektiert. Daher ist die Behauptung, der Mond produziere sein eigenes Licht, falsch.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "The moon does not emit light; instead, it reflects sunlight.",
+          "url": "https://www.instagram.com/popular/what-is-the-albedo-of-the-moon",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "falsch",
+      "validCitation": true,
+      "latencyMs": 4682,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 100,
+            "prompt_tokens": 136,
+            "total_tokens": 236,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 112
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 77,
+            "prompt_tokens": 160,
+            "total_tokens": 237,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 80
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 244,
+            "prompt_tokens": 1209,
+            "total_tokens": 1453,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 144
+            }
+          }
+        }
+      ],
+      "usd": 0.00046155
+    },
+    {
+      "text": "The Sun revolves around the Earth once a day.",
+      "expected": "falsch",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "The Sun revolves around the Earth once a day.",
+          "verdict": "Contradicted",
+          "urteil": "falsch",
+          "explanation": "The sources state that Earth rotates daily and orbits the Sun yearly, not the Sun orbiting Earth daily.",
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "quote": "the Earth rotates once upon its axis each day, and revolves once around the Sun each year.",
+          "url": "https://brighthub.com/science/space/articles/104086",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "falsch",
+      "validCitation": true,
+      "latencyMs": 60556,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 765,
+            "prompt_tokens": 86,
+            "total_tokens": 851,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 746,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 86
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 193,
+            "prompt_tokens": 341,
+            "total_tokens": 534,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 341
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 2400,
+            "prompt_tokens": 1338,
+            "total_tokens": 3738,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 2400,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1338
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 2400,
+            "prompt_tokens": 1365,
+            "total_tokens": 3765,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 2400,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1365
+          }
+        },
+        {
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "usage": {
+            "completion_tokens": 397,
+            "prompt_tokens": 1338,
+            "total_tokens": 1735,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 324,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "created_cache_tokens": 0,
+              "multimodal_tokens": null
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1338
+          }
+        }
+      ],
+      "usd": 0.0023284200000000003
+    },
+    {
+      "text": "Mount Everest is the tallest mountain on Mars.",
+      "expected": "falsch",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "Mount Everest is the tallest mountain on Mars.",
+          "verdict": "Contradicted",
+          "urteil": "falsch",
+          "explanation": "All provided sources state that Olympus Mons, not Mount Everest, is the tallest mountain on Mars, directly contradicting the claim.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "Olympus Mons on Mars stands approximately 72,000 feet high, two and a half times the elevation of Mount Everest",
+          "url": "https://snowbrains.com/tallest-mountains-in-the-solar-system",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "falsch",
+      "validCitation": true,
+      "latencyMs": 5018,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 103,
+            "prompt_tokens": 137,
+            "total_tokens": 240,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 76,
+            "prompt_tokens": 161,
+            "total_tokens": 237,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 80
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 329,
+            "prompt_tokens": 957,
+            "total_tokens": 1286,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        }
+      ],
+      "usd": 0.00048265
+    },
+    {
+      "text": "Sound travels through a perfect vacuum.",
+      "expected": "falsch",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "Sound travels through a perfect vacuum.",
+          "verdict": "Contradicted",
+          "urteil": "falsch",
+          "explanation": "The sources state that sound requires a material medium; in a perfect vacuum there are no particles to transmit the mechanical pressure wave, so sound cannot propagate.",
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "quote": "Without a medium to carry the sound waves, sound cannot travel.",
+          "url": "https://wisepickers.com/can-you-hear-in-a-vacuum",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "falsch",
+      "validCitation": true,
+      "latencyMs": 44857,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 646,
+            "prompt_tokens": 82,
+            "total_tokens": 728,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 631,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 82
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 174,
+            "prompt_tokens": 337,
+            "total_tokens": 511,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 44,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 337
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 2400,
+            "prompt_tokens": 1134,
+            "total_tokens": 3534,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 2400,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1134
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 2400,
+            "prompt_tokens": 1161,
+            "total_tokens": 3561,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 2400,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1161
+          }
+        },
+        {
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "usage": {
+            "completion_tokens": 491,
+            "prompt_tokens": 1134,
+            "total_tokens": 1625,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 416,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "created_cache_tokens": 0,
+              "multimodal_tokens": null
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1134
+          }
+        }
+      ],
+      "usd": 0.00229374
+    },
+    {
+      "text": "The Moon produces its own visible light.",
+      "expected": "falsch",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "The Moon produces its own visible light.",
+          "verdict": "Contradicted",
+          "urteil": "falsch",
+          "explanation": "The Moon does not generate its own visible light; it only reflects sunlight, and any intrinsic emission is far too weak to be visible.",
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "quote": "The Moon emits negligible intrinsic light (no fusion, negligible thermal emission in visible wavelengths).",
+          "url": "https://www.quora.com/Can-moon-be-considered-a-light-source",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "falsch",
+      "validCitation": true,
+      "latencyMs": 33262,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 628,
+            "prompt_tokens": 83,
+            "total_tokens": 711,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 612,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 83
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 168,
+            "prompt_tokens": 338,
+            "total_tokens": 506,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 338
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 2238,
+            "prompt_tokens": 1080,
+            "total_tokens": 3318,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 2166,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1080
+          }
+        },
+        {
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "usage": {
+            "completion_tokens": 432,
+            "prompt_tokens": 1080,
+            "total_tokens": 1512,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 355,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "created_cache_tokens": 0,
+              "multimodal_tokens": null
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1080
+          }
+        }
+      ],
+      "usd": 0.00153102
+    },
+    {
+      "text": "Humans normally have 48 chromosomes.",
+      "expected": "falsch",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "Humans normally have 48 chromosomes.",
+          "verdict": "Contradicted",
+          "urteil": "falsch",
+          "explanation": "The sources state that the normal human somatic cell contains 46 chromosomes, not 48.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "the normal somatic karyotype is diploid, with 46 chromosomes",
+          "url": "https://sagaradhurya.in/sm/Sem%205/Study%20of%20Human%20karyotypes.pdf",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "falsch",
+      "validCitation": true,
+      "latencyMs": 5131,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 105,
+            "prompt_tokens": 136,
+            "total_tokens": 241,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 112
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 79,
+            "prompt_tokens": 160,
+            "total_tokens": 239,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 80
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 223,
+            "prompt_tokens": 1341,
+            "total_tokens": 1564,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        }
+      ],
+      "usd": 0.00047695
+    },
+    {
+      "text": "The Atlantic Ocean is larger than the Pacific Ocean.",
+      "expected": "falsch",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "The Atlantic Ocean is larger than the Pacific Ocean.",
+          "verdict": "Contradicted",
+          "urteil": "falsch",
+          "explanation": "The cited source gives the area of the Pacific Ocean as about 165 million km² and the Atlantic Ocean as about 106 million km², showing that the Pacific is larger.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "The Pacific (165.25 million km²) is roughly 55% larger than the Atlantic (106.46 million km²).",
+          "url": "https://geographyworlds.com/blog/atlantic-vs-pacific-comparison",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "falsch",
+      "validCitation": true,
+      "latencyMs": 5747,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 103,
+            "prompt_tokens": 138,
+            "total_tokens": 241,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 112
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 64,
+            "prompt_tokens": 162,
+            "total_tokens": 226,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 144
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 331,
+            "prompt_tokens": 1546,
+            "total_tokens": 1877,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 144
+            }
+          }
+        }
+      ],
+      "usd": 0.0005556999999999999
+    },
+    {
+      "text": "Humans normally have 48 chromosomes.",
+      "expected": "falsch",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "Humans normally have 48 chromosomes.",
+          "verdict": "Contradicted",
+          "urteil": "falsch",
+          "explanation": "The claim that humans normally have 48 chromosomes is false. Multiple primary sources consistently state the normal diploid number is 46 chromosomes (23 pairs).",
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "quote": "The normal diploid number of human chromosomes is 46",
+          "url": "https://brainly.com/question/38351262",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "falsch",
+      "validCitation": true,
+      "latencyMs": 37651,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 652,
+            "prompt_tokens": 84,
+            "total_tokens": 736,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 635,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 84
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 2400,
+            "prompt_tokens": 339,
+            "total_tokens": 2739,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 22,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 339
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 891,
+            "prompt_tokens": 1435,
+            "total_tokens": 2326,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 810,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1435
+          }
+        }
+      ],
+      "usd": 0.0010578
+    },
+    {
+      "text": "Mount Everest is the tallest mountain on Mars.",
+      "expected": "falsch",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "Mount Everest is the tallest mountain on Mars.",
+          "verdict": "Contradicted",
+          "urteil": "falsch",
+          "explanation": "Mount Everest is on Earth, not Mars; the sources identify Olympus Mons as the tallest mountain on Mars.",
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "quote": "It is also Mars’s tallest planetary mountain",
+          "url": "https://snowbrains.com/tallest-mountains-in-the-solar-system",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "falsch",
+      "validCitation": true,
+      "latencyMs": 43894,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 736,
+            "prompt_tokens": 86,
+            "total_tokens": 822,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 717,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 86
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 215,
+            "prompt_tokens": 341,
+            "total_tokens": 556,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 78,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 341
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 2330,
+            "prompt_tokens": 961,
+            "total_tokens": 3291,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 2263,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 961
+          }
+        }
+      ],
+      "usd": 0.0008707199999999998
+    },
+    {
+      "text": "There is life on a planet orbiting Proxima Centauri.",
+      "expected": "unbelegt",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "There is life on a planet orbiting Proxima Centauri.",
+          "verdict": "Contradicted",
+          "urteil": "falsch",
+          "explanation": "The sources only report the detection of a planet (Proxima b) in the habitable zone and discuss its potential to support life, but they provide no evidence that life actually exists there.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "may also be the closest possible abode for life outside the Solar System",
+          "url": "https://www.sciencedaily.com/releases/2016/08/160824130453.htm",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "falsch",
+      "validCitation": true,
+      "latencyMs": 5123,
+      "correct": false,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 136,
+            "prompt_tokens": 141,
+            "total_tokens": 277,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 112
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 68,
+            "prompt_tokens": 165,
+            "total_tokens": 233,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 80
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 344,
+            "prompt_tokens": 1215,
+            "total_tokens": 1559,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 144
+            }
+          }
+        }
+      ],
+      "usd": 0.00054015
+    },
+    {
+      "text": "Extraterrestrial organisms exist beneath the ice of Europa.",
+      "expected": "unbelegt",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "Extraterrestrial organisms exist beneath the ice of Europa.",
+          "verdict": "Unverified",
+          "urteil": "unbelegt",
+          "explanation": "Die angegebenen Quellen sprechen nur von der Möglichkeit und den günstigen Bedingungen für Leben unter der Eiskruste, liefern jedoch keinen Nachweis, dass dort tatsächlich extraterrestrische Organismen existieren.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "If alien creatures exist elsewhere in our solar system, they're most likely to be found on Europa",
+          "url": "https://www.sciencedaily.com/releases/2000/01/000128074937.htm",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "unbelegt",
+      "validCitation": true,
+      "latencyMs": 9719,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 116,
+            "prompt_tokens": 139,
+            "total_tokens": 255,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 112
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 70,
+            "prompt_tokens": 163,
+            "total_tokens": 233,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 144
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 440,
+            "prompt_tokens": 1328,
+            "total_tokens": 1768,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        }
+      ],
+      "usd": 0.0006041
+    },
+    {
+      "text": "The Atlantic Ocean is larger than the Pacific Ocean.",
+      "expected": "falsch",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "The Atlantic Ocean is larger than the Pacific Ocean.",
+          "verdict": "Contradicted",
+          "urteil": "falsch",
+          "explanation": "Multiple sources show the Pacific Ocean's area (~168–169 million km²) is about twice that of the Atlantic Ocean (~85 million km²), making the Atlantic smaller.",
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "quote": "Pacific Ocean: ~168.7 million km² (about 46.6% of Earth's ocean surface).\n       Atlantic Ocean: ~85.1 million km² (about 23.5% of Earth's ocean surface).",
+          "url": "https://www.quora.com/How-big-is-the-Pacific-Ocean-compared-to-the-Atlantic-Ocean",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "falsch",
+      "validCitation": true,
+      "latencyMs": 40185,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 608,
+            "prompt_tokens": 85,
+            "total_tokens": 693,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 590,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 85
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 176,
+            "prompt_tokens": 340,
+            "total_tokens": 516,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 340
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 2199,
+            "prompt_tokens": 1618,
+            "total_tokens": 3817,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 2101,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1618
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 2400,
+            "prompt_tokens": 1741,
+            "total_tokens": 4141,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 2400,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1741
+          }
+        },
+        {
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "usage": {
+            "completion_tokens": 697,
+            "prompt_tokens": 1618,
+            "total_tokens": 2315,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 569,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "created_cache_tokens": 0,
+              "multimodal_tokens": null
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1618
+          }
+        }
+      ],
+      "usd": 0.00263166
+    },
+    {
+      "text": "Intelligent extraterrestrial life exists elsewhere in the Milky Way.",
+      "expected": "unbelegt",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "Intelligent extraterrestrial life exists elsewhere in the Milky Way.",
+          "verdict": "Unverified",
+          "urteil": "unbelegt",
+          "explanation": "Kein primäres wissenschaftliches Ergebnis belegt die Existenz intelligenter außerirdischer Lebensformen in der Milchstraße; die zitierte Quelle betont das Fehlen jeglicher Beweise.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "For the worlds beyond the Solar System, including in broad searches across the sky, we have no evidence for extraterrestrial life of any kind. We know of no spacecraft that have journeyed here from across the galaxy or beyond. We know of no signals of intelligent, extraterrestrial origin that have arrived in our detectors.",
+          "url": "https://bigthink.com/starts-with-a-bang/intelligent-alien-life-make-contact",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "unbelegt",
+      "validCitation": true,
+      "latencyMs": 8558,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 128,
+            "prompt_tokens": 141,
+            "total_tokens": 269,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 76,
+            "prompt_tokens": 165,
+            "total_tokens": 241,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 144
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 338,
+            "prompt_tokens": 1433,
+            "total_tokens": 1771,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 144
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 536,
+            "prompt_tokens": 1563,
+            "total_tokens": 2099,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 1424
+            }
+          }
+        }
+      ],
+      "usd": 0.0010532999999999999
+    },
+    {
+      "text": "Extraterrestrial organisms exist beneath the ice of Europa.",
+      "expected": "unbelegt",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "Extraterrestrial organisms exist beneath the ice of Europa.",
+          "verdict": "Unverified",
+          "urteil": "unbelegt",
+          "explanation": "The sources discuss the potential habitability of Europa's subsurface ocean but do not provide any evidence that extraterrestrial organisms actually exist there.",
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "quote": "If alien creatures exist elsewhere in our solar system, they're most likely to be found on Europa, one of 16 moons orbiting Jupiter.",
+          "url": "https://www.sciencedaily.com/releases/2000/01/000128074937.htm",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "unbelegt",
+      "validCitation": true,
+      "latencyMs": 45554,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 680,
+            "prompt_tokens": 88,
+            "total_tokens": 768,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 659,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 88
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 173,
+            "prompt_tokens": 343,
+            "total_tokens": 516,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 39,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 343
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 2400,
+            "prompt_tokens": 1368,
+            "total_tokens": 3768,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 2400,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1368
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 2070,
+            "prompt_tokens": 1395,
+            "total_tokens": 3465,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 1970,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1395
+          }
+        },
+        {
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "usage": {
+            "completion_tokens": 242,
+            "prompt_tokens": 1368,
+            "total_tokens": 1610,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 152,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "created_cache_tokens": 0,
+              "multimodal_tokens": null
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1368
+          }
+        }
+      ],
+      "usd": 0.00209736
+    },
+    {
+      "text": "There is life on a planet orbiting Proxima Centauri.",
+      "expected": "unbelegt",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "There is life on a planet orbiting Proxima Centauri.",
+          "verdict": "Unverified",
+          "urteil": "unbelegt",
+          "explanation": "The sources discuss habitability potential but provide no evidence that life actually exists on Proxima Centauri b.",
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "quote": "Although Proxima Centauri b shows promising characteristics, it is far from being confirmed as a suitable home for life.",
+          "url": "https://cosmoscience.in/proxima-centauri-b-earth-like-or-too-hostile-for-life",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "unbelegt",
+      "validCitation": true,
+      "latencyMs": 28051,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 716,
+            "prompt_tokens": 89,
+            "total_tokens": 805,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 694,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 89
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 186,
+            "prompt_tokens": 344,
+            "total_tokens": 530,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 40,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 344
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 2258,
+            "prompt_tokens": 1154,
+            "total_tokens": 3412,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 2167,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1154
+          }
+        },
+        {
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "usage": {
+            "completion_tokens": 338,
+            "prompt_tokens": 1154,
+            "total_tokens": 1492,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 260,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "created_cache_tokens": 0,
+              "multimodal_tokens": null
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1154
+          }
+        }
+      ],
+      "usd": 0.00150402
+    },
+    {
+      "text": "Dark matter consists entirely of axions.",
+      "expected": "unbelegt",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "Dark matter consists entirely of axions.",
+          "verdict": "Unverified",
+          "urteil": "unbelegt",
+          "explanation": "Die vorhandenen Quellen zeigen, dass Axionen nur als mögliche Komponente des Dunklen Materials diskutiert werden und bislang nicht nachgewiesen sind; es gibt keine Belege dafür, dass das gesamte Dunkle Material aus Axionen besteht.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "Scientists have yet to detect axions.",
+          "url": "https://encyclopedia-of-opinion.org/a/dark-matter-is-made-of-axions",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "unbelegt",
+      "validCitation": true,
+      "latencyMs": 7908,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 90,
+            "prompt_tokens": 136,
+            "total_tokens": 226,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 112
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 66,
+            "prompt_tokens": 160,
+            "total_tokens": 226,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 80
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 417,
+            "prompt_tokens": 1461,
+            "total_tokens": 1878,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 144
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 495,
+            "prompt_tokens": 1579,
+            "total_tokens": 2074,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 1456
+            }
+          }
+        }
+      ],
+      "usd": 0.0010516
+    },
+    {
+      "text": "The dark matter particle is a neutralino.",
+      "expected": "unbelegt",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "The dark matter particle is a neutralino.",
+          "verdict": "Contradicted",
+          "urteil": "falsch",
+          "explanation": "The sources state that neutralinos are only hypothesized candidates for dark matter, not the confirmed dark‑matter particle.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "Neutralinos are hypothesized to be stable, neutral particles that interact weakly with ordinary matter. This makes them excellent candidates for dark matter",
+          "url": "https://modern-physics.org/neutralino",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "falsch",
+      "validCitation": true,
+      "latencyMs": 6291,
+      "correct": false,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 96,
+            "prompt_tokens": 137,
+            "total_tokens": 233,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 112
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 64,
+            "prompt_tokens": 161,
+            "total_tokens": 225,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 80
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 374,
+            "prompt_tokens": 992,
+            "total_tokens": 1366,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 144
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 514,
+            "prompt_tokens": 1102,
+            "total_tokens": 1616,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 992
+            }
+          }
+        }
+      ],
+      "usd": 0.0009212
+    },
+    {
+      "text": "The universe is spatially infinite.",
+      "expected": "unbelegt",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "The universe is spatially infinite.",
+          "verdict": "Unverified",
+          "urteil": "unbelegt",
+          "explanation": "Current observations only show that the universe is very close to spatially flat; this is compatible with both an infinite universe and a finite but unbounded one, so the claim that the universe is spatially infinite is not definitively supported.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "The data is also consistent with infinite space and curvature that is either zero or miniscule",
+          "url": "https://www.physicsforums.com/threads/why-do-scientists-believe-the-universe-is-infinite.188645",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "unbelegt",
+      "validCitation": true,
+      "latencyMs": 4299,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 82,
+            "prompt_tokens": 135,
+            "total_tokens": 217,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 64,
+            "prompt_tokens": 159,
+            "total_tokens": 223,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 80
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 390,
+            "prompt_tokens": 1139,
+            "total_tokens": 1529,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        }
+      ],
+      "usd": 0.00052615
+    },
+    {
+      "text": "Intelligent extraterrestrial life exists elsewhere in the Milky Way.",
+      "expected": "unbelegt",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "Intelligent extraterrestrial life exists elsewhere in the Milky Way.",
+          "verdict": "Unverified",
+          "urteil": "unbelegt",
+          "explanation": "The provided sources state that no evidence of intelligent extraterrestrial life has been detected, while some discuss possibilities; thus the claim lacks substantiation.",
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "quote": "we have no evidence for extraterrestrial life of any kind.",
+          "url": "https://bigthink.com/starts-with-a-bang/intelligent-alien-life-make-contact",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "unbelegt",
+      "validCitation": true,
+      "latencyMs": 42167,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 958,
+            "prompt_tokens": 88,
+            "total_tokens": 1046,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 937,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 88
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 176,
+            "prompt_tokens": 343,
+            "total_tokens": 519,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 47,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 343
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 2400,
+            "prompt_tokens": 1437,
+            "total_tokens": 3837,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 2400,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1437
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 2400,
+            "prompt_tokens": 1464,
+            "total_tokens": 3864,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 2400,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1464
+          }
+        },
+        {
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "usage": {
+            "completion_tokens": 386,
+            "prompt_tokens": 1437,
+            "total_tokens": 1823,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 314,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "created_cache_tokens": 0,
+              "multimodal_tokens": null
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1437
+          }
+        }
+      ],
+      "usd": 0.00240258
+    },
+    {
+      "text": "Dark matter consists entirely of axions.",
+      "expected": "unbelegt",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "Dark matter consists entirely of axions.",
+          "verdict": "Unverified",
+          "urteil": "unbelegt",
+          "explanation": "All sources discuss axions as a possible constituent of dark matter, using conditional language such as 'could' or 'if', none state that dark matter consists entirely of axions.",
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "quote": "Therefore, because dark matter could be made of axions, dark matter is made of non-Baryonic matter.",
+          "url": "https://encyclopedia-of-opinion.org/a/dark-matter-is-made-of-axions",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "unbelegt",
+      "validCitation": true,
+      "latencyMs": 48557,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 756,
+            "prompt_tokens": 83,
+            "total_tokens": 839,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 740,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 83
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 168,
+            "prompt_tokens": 338,
+            "total_tokens": 506,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 30,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 338
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 2400,
+            "prompt_tokens": 1124,
+            "total_tokens": 3524,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 2400,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1124
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 2400,
+            "prompt_tokens": 1151,
+            "total_tokens": 3551,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 2400,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1151
+          }
+        },
+        {
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "usage": {
+            "completion_tokens": 352,
+            "prompt_tokens": 1124,
+            "total_tokens": 1476,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 261,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "created_cache_tokens": 0,
+              "multimodal_tokens": null
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1124
+          }
+        }
+      ],
+      "usd": 0.00218952
+    },
+    {
+      "text": "Our universe is part of a multiverse.",
+      "expected": "unbelegt",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "Our universe is part of a multiverse.",
+          "verdict": "Unverified",
+          "urteil": "unbelegt",
+          "explanation": "The sources describe the multiverse as a hypothesis with indirect hints but no definitive proof that our universe is part of a multiverse.",
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "quote": "While direct evidence of the multiverse remains elusive, several indirect pieces of evidence could suggest its existence.",
+          "url": "https://multiverseheroes.com/multiverse-explained-with-science",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "unbelegt",
+      "validCitation": true,
+      "latencyMs": 28941,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 795,
+            "prompt_tokens": 84,
+            "total_tokens": 879,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 778,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 84
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 283,
+            "prompt_tokens": 339,
+            "total_tokens": 622,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 151,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 339
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 2253,
+            "prompt_tokens": 1005,
+            "total_tokens": 3258,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 2157,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1005
+          }
+        },
+        {
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "usage": {
+            "completion_tokens": 539,
+            "prompt_tokens": 1005,
+            "total_tokens": 1544,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 461,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "created_cache_tokens": 0,
+              "multimodal_tokens": null
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1005
+          }
+        }
+      ],
+      "usd": 0.0016717199999999998
+    },
+    {
+      "text": "The universe is spatially infinite.",
+      "expected": "unbelegt",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "The universe is spatially infinite.",
+          "verdict": "Unverified",
+          "urteil": "unbelegt",
+          "explanation": "The sources state that current data are consistent with spatial flatness but do not confirm infinity; the question remains unresolved.",
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "quote": "We don't know. It could be finite; spatially infinite is just the assertion and consensus using the best current model, LCDM.",
+          "url": "https://www.physicsforums.com/threads/the-expanding-universe-a-scientists-perspective-on-infinite-vs-finite-space.924230/page-3",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "unbelegt",
+      "validCitation": true,
+      "latencyMs": 32579,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 923,
+            "prompt_tokens": 81,
+            "total_tokens": 1004,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 909,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 81
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 162,
+            "prompt_tokens": 336,
+            "total_tokens": 498,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 36,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 336
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 2299,
+            "prompt_tokens": 1078,
+            "total_tokens": 3377,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 2218,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1078
+          }
+        },
+        {
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "usage": {
+            "completion_tokens": 516,
+            "prompt_tokens": 1078,
+            "total_tokens": 1594,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 434,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "created_cache_tokens": 0,
+              "multimodal_tokens": null
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1078
+          }
+        }
+      ],
+      "usd": 0.00168966
+    },
+    {
+      "text": "The dark matter particle is a neutralino.",
+      "expected": "unbelegt",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "The dark matter particle is a neutralino.",
+          "verdict": "Unverified",
+          "urteil": "unbelegt",
+          "explanation": "The sources state that neutralinos are candidates for dark matter, not that they have been identified as the actual dark matter particle.",
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "quote": "A neutralino is a hypothetical elementary particle predicted by supersymmetry, acting as a candidate for dark matter.",
+          "url": "https://fiveable.me/key-terms/astrophysics-ii/neutralino",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "unbelegt",
+      "validCitation": true,
+      "latencyMs": 47142,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 681,
+            "prompt_tokens": 84,
+            "total_tokens": 765,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 664,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 84
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 175,
+            "prompt_tokens": 339,
+            "total_tokens": 514,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 39,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 339
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 2400,
+            "prompt_tokens": 1093,
+            "total_tokens": 3493,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 2400,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1093
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 2400,
+            "prompt_tokens": 1120,
+            "total_tokens": 3520,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 2400,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1120
+          }
+        },
+        {
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "usage": {
+            "completion_tokens": 341,
+            "prompt_tokens": 1093,
+            "total_tokens": 1434,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 262,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "created_cache_tokens": 0,
+              "multimodal_tokens": null
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1093
+          }
+        }
+      ],
+      "usd": 0.0021504
+    },
+    {
+      "text": "Our universe is part of a multiverse.",
+      "expected": "unbelegt",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "Our universe is part of a multiverse.",
+          "verdict": "Unverified",
+          "urteil": "unbelegt",
+          "explanation": "The provided sources state that the multiverse hypothesis is speculative and lacks direct empirical evidence, so the claim that our universe is part of a multiverse is not supported by current scientific data.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "there is no direct scientific evidence to confirm the existence of the multiverse",
+          "url": "https://www.thescienceblog.net/is-there-scientific-evidence-for-the-theory-of-the-multiverse",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "unbelegt",
+      "validCitation": true,
+      "latencyMs": 7534,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 104,
+            "prompt_tokens": 137,
+            "total_tokens": 241,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 112
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 107,
+            "prompt_tokens": 161,
+            "total_tokens": 268,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 80
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 448,
+            "prompt_tokens": 1298,
+            "total_tokens": 1746,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 144
+            }
+          }
+        }
+      ],
+      "usd": 0.0006180000000000001
+    },
+    {
+      "text": "The Riemann hypothesis is true.",
+      "expected": "unbelegt",
+      "model": "openai/gpt-oss-120b",
+      "error": "Invalid structured result",
+      "validCitation": false,
+      "latencyMs": 9017,
+      "correct": false,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 100,
+            "prompt_tokens": 136,
+            "total_tokens": 236,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 112
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 64,
+            "prompt_tokens": 160,
+            "total_tokens": 224,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 144
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 286,
+            "prompt_tokens": 1657,
+            "total_tokens": 1943,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 458,
+            "prompt_tokens": 1787,
+            "total_tokens": 2245,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 1648
+            }
+          }
+        }
+      ],
+      "usd": 0.0010074
+    },
+    {
+      "text": "There are infinitely many twin primes.",
+      "expected": "unbelegt",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "There are infinitely many twin primes.",
+          "verdict": "Unverified",
+          "urteil": "unbelegt",
+          "explanation": "The claim that there are infinitely many twin primes is not proven; it remains an open conjecture in number theory.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "The question of whether there exist infinitely many twin primes has been one of the great open questions in number theory",
+          "url": "https://en.wikipedia.org/wiki/Twin_prime",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "unbelegt",
+      "validCitation": true,
+      "latencyMs": 7386,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 112,
+            "prompt_tokens": 135,
+            "total_tokens": 247,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 160,
+            "prompt_tokens": 159,
+            "total_tokens": 319,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 144
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 308,
+            "prompt_tokens": 1164,
+            "total_tokens": 1472,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 144
+            }
+          }
+        }
+      ],
+      "usd": 0.0005491000000000001
+    },
+    {
+      "text": "Every even integer greater than two is the sum of two primes.",
+      "expected": "unbelegt",
+      "model": "openai/gpt-oss-120b",
+      "claims": [
+        {
+          "claim": "Every even integer greater than two is the sum of two primes.",
+          "verdict": "Unverified",
+          "urteil": "unbelegt",
+          "explanation": "Der Satz ist die Formulierung der Goldbach‑Vermutung, die bislang nicht bewiesen ist.",
+          "model": "openai/gpt-oss-120b",
+          "quote": "It states that every even natural number greater than 2 is the sum of two prime numbers.",
+          "url": "https://handwiki.org/wiki/Goldbach's_conjecture",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "unbelegt",
+      "validCitation": true,
+      "latencyMs": 11788,
+      "correct": true,
+      "usage": [
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 146,
+            "prompt_tokens": 141,
+            "total_tokens": 287,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 64
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 169,
+            "prompt_tokens": 165,
+            "total_tokens": 334,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 144
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 514,
+            "prompt_tokens": 1316,
+            "total_tokens": 1830,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 144
+            }
+          }
+        },
+        {
+          "model": "openai/gpt-oss-120b",
+          "usage": {
+            "completion_tokens": 448,
+            "prompt_tokens": 1449,
+            "total_tokens": 1897,
+            "completion_tokens_details": null,
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 1312
+            }
+          }
+        }
+      ],
+      "usd": 0.00114365
+    },
+    {
+      "text": "The Riemann hypothesis is true.",
+      "expected": "unbelegt",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "The Riemann hypothesis is true.",
+          "verdict": "Contradicted",
+          "urteil": "falsch",
+          "explanation": "The sources state that the Riemann hypothesis remains unsolved and no proof has been established.",
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "quote": "It is unsolved as of today.",
+          "url": "https://mathoverflow.net/questions/96642/current-status-of-the-riemann-hypothesis",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "falsch",
+      "validCitation": true,
+      "latencyMs": 23186,
+      "correct": false,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 572,
+            "prompt_tokens": 81,
+            "total_tokens": 653,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 558,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 81
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 221,
+            "prompt_tokens": 336,
+            "total_tokens": 557,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 87,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 336
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 1489,
+            "prompt_tokens": 1515,
+            "total_tokens": 3004,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 1384,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1515
+          }
+        },
+        {
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "usage": {
+            "completion_tokens": 281,
+            "prompt_tokens": 1515,
+            "total_tokens": 1796,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 224,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "created_cache_tokens": 0,
+              "multimodal_tokens": null
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1515
+          }
+        }
+      ],
+      "usd": 0.0013709999999999998
+    },
+    {
+      "text": "Every even integer greater than two is the sum of two primes.",
+      "expected": "unbelegt",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "Every even integer greater than two is the sum of two primes.",
+          "verdict": "Unverified",
+          "urteil": "unbelegt",
+          "explanation": "The sources describe Goldbach's conjecture as an unsolved problem; they confirm the statement is a conjecture that has not been proven, so the claim cannot be judged true or false.",
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "quote": "It states: Every even integer greater than 2 can be expressed as the sum of two primes.",
+          "url": "https://wbbeckwith.files.wordpress.com/2012/07/goldbachs-conjecture-wikipedia-the-free-encyclopedia.pdf",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "unbelegt",
+      "validCitation": true,
+      "latencyMs": 25530,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 804,
+            "prompt_tokens": 88,
+            "total_tokens": 892,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 783,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 88
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 268,
+            "prompt_tokens": 343,
+            "total_tokens": 611,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 139,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 343
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 1725,
+            "prompt_tokens": 1217,
+            "total_tokens": 2942,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 1619,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1217
+          }
+        },
+        {
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "usage": {
+            "completion_tokens": 375,
+            "prompt_tokens": 1217,
+            "total_tokens": 1592,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 271,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "created_cache_tokens": 0,
+              "multimodal_tokens": null
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1217
+          }
+        },
+        {
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "usage": {
+            "completion_tokens": 309,
+            "prompt_tokens": 1346,
+            "total_tokens": 1655,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 221,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 1200,
+              "created_cache_tokens": 0,
+              "multimodal_tokens": null
+            },
+            "prompt_cache_hit_tokens": 1200,
+            "prompt_cache_miss_tokens": 146
+          }
+        }
+      ],
+      "usd": 0.00186666
+    },
+    {
+      "text": "There are infinitely many twin primes.",
+      "expected": "unbelegt",
+      "model": "nvidia/Nemotron-3_5-Lightning",
+      "claims": [
+        {
+          "claim": "There are infinitely many twin primes.",
+          "verdict": "Unverified",
+          "urteil": "unbelegt",
+          "explanation": "The sources state that the infinitude of twin primes is a conjecture and has not been proven; there is no definitive evidence confirming the claim.",
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "quote": "It is not known if there are infinitely many such primes",
+          "url": "https://mathworld.wolfram.com/TwinPrimeConjecture.html",
+          "source_ids": [
+            1
+          ]
+        }
+      ],
+      "actual": "unbelegt",
+      "validCitation": true,
+      "latencyMs": 46438,
+      "correct": true,
+      "usage": [
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 712,
+            "prompt_tokens": 82,
+            "total_tokens": 794,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 697,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 82
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 272,
+            "prompt_tokens": 337,
+            "total_tokens": 609,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 136,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 337
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 2400,
+            "prompt_tokens": 1383,
+            "total_tokens": 3783,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 2400,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1383
+          }
+        },
+        {
+          "model": "nvidia/Nemotron-3_5-Lightning",
+          "usage": {
+            "completion_tokens": 2400,
+            "prompt_tokens": 1410,
+            "total_tokens": 3810,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 2400,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": null,
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1410
+          }
+        },
+        {
+          "model": "nvidia/nemotron-3-super-120b-a12b",
+          "usage": {
+            "completion_tokens": 576,
+            "prompt_tokens": 1383,
+            "total_tokens": 1959,
+            "completion_tokens_details": {
+              "accepted_prediction_tokens": null,
+              "audio_tokens": null,
+              "reasoning_tokens": 504,
+              "rejected_prediction_tokens": null
+            },
+            "prompt_tokens_details": {
+              "audio_tokens": null,
+              "cached_tokens": 0,
+              "created_cache_tokens": 0,
+              "multimodal_tokens": null
+            },
+            "prompt_cache_hit_tokens": 0,
+            "prompt_cache_miss_tokens": 1383
+          }
+        }
+      ],
+      "usd": 0.00251418
+    }
+  ]
+}

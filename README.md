@@ -1,34 +1,16 @@
-# Eating the Cats
-**[Live app](https://eating-the-cats.vercel.app/)** · [Solution and submission](docs/SUBMISSION.md) · [Architecture and API overview](docs/ARCHITECTURE.md) · [Two-minute demo script](docs/DEMO-SCRIPT.md) · [Five-minute pitch](docs/FINALIST-PITCH.md)
+# Claim Auditor
 
-![Technical architecture](docs/assets/architecture.png)
+Kami's entry for the Nebius Future Founders Hackathon. Newsrooms and event moderators can paste text or capture a speaker with ElevenLabs. The live feed shows the model, verdict, quotation and source for each completed audit.
 
-The diagram's "any language" label means automatic detection of supported languages, not universal language support. Session support is Supported / (Supported + Contradicted), with unresolved claims and coverage shown separately. Speaker labels are manual. The app does not rate personal honesty.
+## Run locally
 
-A mobile-friendly research agent powered by NVIDIA Nemotron through Nebius Token Factory and Tavily search. Nemotron extracts claims, chooses searches and assesses evidence. ElevenLabs Scribe v2 Realtime supplies supporting speech-to-text input; users can also enter text directly. The current app is plain browser JavaScript with Node serverless handlers; it has no build dependencies.
+Use Node.js 22.9+ and install dependencies with `npm ci`. Set `NEBIUS_API_KEY` and `TAVILY_API_KEY` in the server environment or in an ignored `.env.local` file. Microphone capture also uses `ELEVENLABS_API_KEY`. Start with `npm start` and open http://127.0.0.1:3018.
 
-## Local setup
+## Agent and evaluation
 
-Requires Node.js 22 or later. Copy `.env.example` to `.env.local` if the latter does not exist. Put credentials only in `.env.local`:
+The browser streams newline-delimited JSON events from POST /api/audit. Lightning extracts claims and requests a Tavily search per claim. Lightning assesses the evidence and Super reviews difficult or unsubstantiated cases. The validator checks the verdict, source index and exact quote after whitespace normalization. Each invalid structured response gets one correction attempt. A failed check stays pending for the editor.
 
-```dotenv
-NEBIUS_API_KEY=your_token_factory_key
-NEBIUS_BASE_URL=https://api.tokenfactory.nebius.com/v1
-NEBIUS_MODEL=your_available_tool_calling_model_id
-TAVILY_API_KEY=your_tavily_key
-ELEVENLABS_API_KEY=your_elevenlabs_key
-```
-
-Use the exact model ID available in your Token Factory account. The model must support function/tool calling. The ElevenLabs key needs Speech to Text access. Never put provider keys into browser JavaScript or commit `.env.local`.
-
-Run `node --env-file-if-exists=.env.local server.mjs`, then open http://127.0.0.1:3018. Restart the server after changing environment values. No access code is required; anyone with the URL can use the app.
-
-## How it works
-
-1. Start listening to request a microphone with echo cancellation and noise suppression. A server route issues a single-use ElevenLabs token; the permanent key stays server-side.
-2. Audio streams directly to ElevenLabs as PCM16. Interim speech appears in the transcript; committed speech enters a research queue while recording continues. Choose a 30, 60 or 90 minute recording allowance. Pause/resume preserves elapsed recording time; the selected allowance applies across resumes. Optional reconnection makes up to three attempts after unexpected socket closure and marks gaps. Browser backgrounding or provider limits may interrupt audio.
-3. Streaming requests first extract complete claims and display them immediately. Each queued batch then goes to Nemotron. It can call Tavily search up to three times, inspect numbered excerpts, and return up to three assessed claims. Actual search queries stream into the research activity panel.
-4. The server validates claim fields, verdicts and citation IDs. Unsupported citations reject the response; uncited claims become Unverified. Source links and expandable search excerpts appear in the evidence feed.
+Visit /eval for the 30-case benchmark, or /demo to replay three recorded examples. Run `node --env-file=.env.local eval/run.mjs` to replace the measurements and `node eval/cache-demo.mjs` to rebuild the demo from successful runs. The benchmark uses live paid services. Run `node --test tests/*.test.mjs` for the offline suite.
 
 Manual input is separate from the live transcript. Failed and cancelled batches remain pending; use **Retry pending research** or copy the retained text. Temporary failures can retry twice automatically (after approximately 3 and 9 seconds); retries consume the research-request allowance and may incur provider charges. Cancel research does not stop the microphone; stop listening separately. Reset is available when recording and research are inactive. Display mode hides editing controls and enlarges evidence cards.
 

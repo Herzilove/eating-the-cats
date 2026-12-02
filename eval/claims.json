@@ -1,0 +1,122 @@
+[
+  {
+    "text": "Venus is hotter than Mercury.",
+    "expected": "wahr"
+  },
+  {
+    "text": "Apollo 11 landed on the Moon in July 1969.",
+    "expected": "wahr"
+  },
+  {
+    "text": "The Berlin Wall opened on 9 November 1989.",
+    "expected": "wahr"
+  },
+  {
+    "text": "Ottawa is the capital of Canada.",
+    "expected": "wahr"
+  },
+  {
+    "text": "The Pacific Ocean is Earth's largest ocean.",
+    "expected": "wahr"
+  },
+  {
+    "text": "The 2016 Summer Olympics were held in Rio de Janeiro.",
+    "expected": "wahr"
+  },
+  {
+    "text": "Antarctica is Earth's driest continent.",
+    "expected": "wahr"
+  },
+  {
+    "text": "The United Nations was founded in 1945.",
+    "expected": "wahr"
+  },
+  {
+    "text": "A light-year is a unit of distance.",
+    "expected": "wahr"
+  },
+  {
+    "text": "Beijing hosted the 2008 Summer Olympics.",
+    "expected": "wahr"
+  },
+  {
+    "text": "Mercury is the hottest planet in the solar system.",
+    "expected": "falsch"
+  },
+  {
+    "text": "Sydney is the capital of Australia.",
+    "expected": "falsch"
+  },
+  {
+    "text": "The Sun revolves around the Earth once a day.",
+    "expected": "falsch"
+  },
+  {
+    "text": "The Eiffel Tower is located in Berlin.",
+    "expected": "falsch"
+  },
+  {
+    "text": "The 2012 Summer Olympics were held in Paris.",
+    "expected": "falsch"
+  },
+  {
+    "text": "Sound travels through a perfect vacuum.",
+    "expected": "falsch"
+  },
+  {
+    "text": "The Moon produces its own visible light.",
+    "expected": "falsch"
+  },
+  {
+    "text": "Mount Everest is the tallest mountain on Mars.",
+    "expected": "falsch"
+  },
+  {
+    "text": "Humans normally have 48 chromosomes.",
+    "expected": "falsch"
+  },
+  {
+    "text": "The Atlantic Ocean is larger than the Pacific Ocean.",
+    "expected": "falsch"
+  },
+  {
+    "text": "Extraterrestrial organisms exist beneath the ice of Europa.",
+    "expected": "unbelegt"
+  },
+  {
+    "text": "There is life on a planet orbiting Proxima Centauri.",
+    "expected": "unbelegt"
+  },
+  {
+    "text": "Intelligent extraterrestrial life exists elsewhere in the Milky Way.",
+    "expected": "unbelegt"
+  },
+  {
+    "text": "Dark matter consists entirely of axions.",
+    "expected": "unbelegt"
+  },
+  {
+    "text": "The dark matter particle is a neutralino.",
+    "expected": "unbelegt"
+  },
+  {
+    "text": "The universe is spatially infinite.",
+    "expected": "unbelegt"
+  },
+  {
+    "text": "Our universe is part of a multiverse.",
+    "expected": "unbelegt"
+  },
+  {
+    "text": "The Riemann hypothesis is true.",
+    "expected": "unbelegt"
+  },
+  {
+    "text": "There are infinitely many twin primes.",
+    "expected": "unbelegt"
+  },
+  {
+    "text": "Every even integer greater than two is the sum of two primes.",
+    "expected": "unbelegt"
+  }
+]
