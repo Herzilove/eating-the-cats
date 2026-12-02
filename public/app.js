@@ -78,7 +78,9 @@ function render(data,speaker,remember=true){
   const card=document.createElement('details');card.className='claim';card.dataset.verdict=c.verdict;card.open=!seenClaims.size||seenClaims.size===1;
   const badge=document.createElement('span');badge.className='badge';badge.dataset.verdict=c.verdict;badge.textContent=label(c.verdict);
   const title=document.createElement('summary');title.textContent=c.claim;
-  const p=document.createElement('p');p.textContent=c.explanation;title.prepend(badge);card.append(title,p);
+  const p=document.createElement('p');p.textContent=c.explanation;title.prepend(badge);card.append(title);
+  if(data.inputPassage){const caption=document.createElement('small');caption.textContent='Original passage';const passage=document.createElement('blockquote');passage.textContent=data.inputPassage;card.append(caption,passage);}
+  card.append(p);
   for(const id of c.source_ids){
    const s=data.sources[id-1];if(!s)continue;
    let url;try{url=new URL(s.url);if(!['https:','http:'].includes(url.protocol))continue;}catch{continue;}
@@ -106,7 +108,7 @@ async function drainResearch(){
  while(queue.current&&!queue.paused){
   if(requests>=Number($('budget').value)){queue.current.status='Waiting — request limit';queue.paused=true;message('Research allowance reached. Increase the limit, then retry.');refresh();break;}
   requests++;busy=true;requestController=new AbortController();const deadline=setTimeout(()=>requestController.abort(),292000);const item=queue.current;item.status='Researching';refresh();showPending(item.text,'Detecting');message('Researching the next transcript batch…');
-  try{const data=await research(item.text,requestController.signal,partial=>{item.status='Partial results';render(partial,item.speaker);},item.selectedClaims,item.context);render(data,item.speaker);item.status=data.deferred?.length?'Claims queued':data.claims.length?'Assessed':'No checkable claim detected';queue.acknowledge(item);if(data.deferred?.length)queue.enqueueClaims(item.text,item.speaker,data.deferred,item.id);$('inflight').replaceChildren();activity('Complete',data.claims.length?'Assessment complete. Review the linked evidence.':'No checkable claims found.');message('Assessment complete.');}
+  try{const data=await research(item.text,requestController.signal,partial=>{item.status='Partial results';render({...partial,inputPassage:item.text},item.speaker);},item.selectedClaims,item.context);render({...data,inputPassage:item.text},item.speaker);item.status=data.deferred?.length?'Claims queued':data.claims.length?'Assessed':'No checkable claim detected';queue.acknowledge(item);if(data.deferred?.length)queue.enqueueClaims(item.text,item.speaker,data.deferred,item.id);$('inflight').replaceChildren();activity('Complete',data.claims.length?'Assessment complete. Review the linked evidence.':'No checkable claims found.');message('Assessment complete.');}
   catch(e){
    if(queue.paused){item.status='Cancelled — retry needed';}
    else{queue.fail(item,e.retryable!==false);activity('Retry needed',item.retryBlocked?'Section retained for manual retry. Other sections continue.':'Temporary failure. This section will retry automatically; other sections continue.');}
@@ -307,7 +309,7 @@ function sessionSummary(){
 $('session-summary').ontoggle=()=>{if($('session-summary').open)$('summary-text').textContent=sessionSummary();};
 $('save-session').onclick=()=>{const previous=$('save-local').checked;$('save-local').checked=true;if(persist())message('Session saved on this device. Autosave is on.');else $('save-local').checked=previous;};
 $('summary-restore').onclick=()=>{if(!busy&&!recording&&!stopping)$('restore').onclick();};
-$('download-summary').onclick=()=>{const blob=new Blob([sessionSummary()],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='eating-the-cats-summary-'+new Date().toISOString().replace(/[:.]/g,'-')+'.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$('download-summary').onclick=()=>{const blob=new Blob([sessionSummary()],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='claim-auditor-summary-'+new Date().toISOString().replace(/[:.]/g,'-')+'.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 document.getElementById('slide-transcript').onclick=()=>{
  const field=document.getElementById('slide-claim');
  if(!committedText.trim()){document.getElementById('slide-status').textContent='Start listening and finish a sentence, or paste a statement.';return;}

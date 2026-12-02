@@ -41,7 +41,8 @@
       "source_ids": [
         1
       ],
-      "latencyMs": 21072
+      "latencyMs": 21072,
+      "explanationEnglish": "The sources describe a possible subsurface ocean and the potential for life. They do not establish that organisms exist beneath Europa’s ice."
     }
   ]
 }

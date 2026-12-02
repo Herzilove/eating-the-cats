@@ -33,3 +33,5 @@ body[data-view=live] .overview,body[data-view=live] .services,body[data-view=liv
 .slide-review{margin:1rem 0}.slide-review form{display:grid;gap:.65rem;margin-top:1rem}.slide-review img,.jury-slide{display:block;width:100%;max-width:760px;height:auto}.slide-review [hidden]{display:none}.slide-review textarea{min-height:5rem}.slide-review article{border-inline-start:3px solid currentColor;padding-inline-start:1rem}.slide-review summary{cursor:pointer}
 
 #transcript-interim:not(:empty)::before { content: "Provisional · "; font-size: .8em; }
+
+.example-link{align-self:center;color:var(--lime);padding:8px 12px;text-underline-offset:4px;font-size:14px}.claim blockquote{margin:8px 0 16px;padding-left:12px;border-left:2px solid var(--line);white-space:pre-wrap}.recording-dock:has(#mic:disabled) .example-link{display:none}
