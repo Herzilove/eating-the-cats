@@ -97,7 +97,7 @@ async function research(text,signal,onClaim=()=>{},selectedClaims,context,pendin
  const response=await fetch('/api/audit',{method:'POST',headers:{...headers(),Accept:'application/x-ndjson'},body:JSON.stringify({text,selectedClaims,context,deck}),signal});
  if(!response.ok){const data=await response.json();const error=Error(data.error||'Request failed');error.retryable=response.status===429||response.status>=500&&response.status!==503;throw error;}
  const reader=response.body.getReader(),decoder=new TextDecoder();let buffer='',result;
- const consume=line=>{if(!line.trim())return;const event=JSON.parse(line);if(event.type==='error')throw Error(event.error);if(event.type==='activity'){activity(event.phase,event.message);pending.label.textContent=label(event.phase);}if(event.type==='claims')pending.p.textContent=event.claims.join(' • ')||'No checkable claim in this passage';if(event.type==='sources'){for(const source of event.sources){const u=new URL(source.url);if(!['http:','https:'].includes(u.protocol))continue;const a=document.createElement('a');a.href=u.href;a.rel='noopener noreferrer';a.target='_blank';a.textContent=source.title;a.title=event.claim||source.title;pending.card.append(a);}}if(event.type==='claim_result'){onClaim(event.data);activity('Assessing','A claim is ready; remaining research continues.');}if(event.type==='claim_error')activity('Retry needed',event.error);if(event.type==='result')result=event.data;};
+ const consume=line=>{if(signal.aborted||!line.trim())return;const event=JSON.parse(line);if(event.type==='error')throw Error(event.error);if(event.type==='activity'){activity(event.phase,event.message);pending.label.textContent=label(event.phase);}if(event.type==='claims')pending.p.textContent=event.claims.join(' • ')||'No checkable claim in this passage';if(event.type==='sources'){for(const source of event.sources){const u=new URL(source.url);if(!['http:','https:'].includes(u.protocol))continue;const a=document.createElement('a');a.href=u.href;a.rel='noopener noreferrer';a.target='_blank';a.textContent=source.title;a.title=event.claim||source.title;pending.card.append(a);}}if(event.type==='claim_result'){onClaim(event.data);activity('Assessing','A claim is ready; remaining research continues.');}if(event.type==='claim_error')activity('Retry needed',event.error);if(event.type==='result')result=event.data;};
  try{while(true){const {value,done}=await reader.read();buffer+=decoder.decode(value,{stream:!done});let end;while((end=buffer.indexOf('\n'))>=0){consume(buffer.slice(0,end));buffer=buffer.slice(end+1);}if(done)break;}consume(buffer);}finally{reader.releaseLock();}
  if(!result)throw Error('Research connection ended before a result arrived.');return result;
 }
@@ -110,8 +110,9 @@ async function drainResearch(){
  while(workers.size<2&&!queue.paused&&(item=queue.nextAvailable(workers))){
   if(requests>=Number($('budget').value)){item.status='Waiting — request limit';queue.paused=true;message('Research allowance reached. Increase the limit, then retry.');refresh();break;}
   requests++;busy=true;const controller=new AbortController();workers.set(item,controller);const deadline=setTimeout(()=>controller.abort(),292000);item.status='Researching';refresh();const pending=showPending(item.text,'Detecting');message('Researching the next transcript batch…');
-  try{const data=await research(item.text,controller.signal,partial=>{item.status='Partial results';render({...partial,inputPassage:item.text},item.speaker);},item.selectedClaims,item.context,pending,$('event-deck').value);render({...data,inputPassage:item.text},item.speaker);item.status=data.deferred?.length?'Claims queued':data.claims.length?'Assessed':'No checkable claim detected';queue.acknowledge(item);if(data.deferred?.length)queue.enqueueClaims(item.text,item.speaker,data.deferred,item.id);pending.card.remove();activity('Complete',data.claims.length?'Assessment complete. Review the linked evidence.':'No checkable claims found.');message('Assessment complete.');}
+  try{const data=await research(item.text,controller.signal,partial=>{item.status='Partial results';render({...partial,inputPassage:item.text},item.speaker);},item.selectedClaims,item.context,pending,$('event-deck').value);if(!workers.has(item))return;render({...data,inputPassage:item.text},item.speaker);item.status=data.deferred?.length?'Claims queued':data.claims.length?'Assessed':'No checkable claim detected';queue.acknowledge(item);if(data.deferred?.length)queue.enqueueClaims(item.text,item.speaker,data.deferred,item.id);pending.card.remove();activity('Complete',data.claims.length?'Assessment complete. Review the linked evidence.':'No checkable claims found.');message('Assessment complete.');}
   catch(e){
+   if(!workers.has(item))return;
    if(queue.paused){item.status='Cancelled — retry needed';}
    else{queue.fail(item,e.retryable!==false);activity('Retry needed',item.retryBlocked?'Section retained for manual retry. Other sections continue.':'Temporary failure. This section will retry automatically; other sections continue.');}
    pending.card.remove();message(queue.paused?'Research paused. Text is retained.':item.retryBlocked?'A section needs retry. Other checks continue.':'Retry scheduled. Other checks continue.');
@@ -132,6 +133,20 @@ $('check').onclick=()=>{const text=$('text').value.trim();if(!text){message('Ent
 $('retry').onclick=()=>{if(busy)return;queue.retryFailed();drainResearch();};
 $('cancel').onclick=()=>{clearTimeout(retryTimer);queue.paused=true;for(const controller of workers.values())controller.abort();};
 $('reset').onclick=()=>{if(busy||recording||stopping)return;clearTimeout(retryTimer);pendingCards=[];history=[];speakerStats={};recordedMs=0;requests=0;gaps=[];reconnects=0;clearTimeout(reconnectTimer);clearTimeout(researchTimer);researchTimer=null;queue.reset();seenClaims.clear();for(const key in counts)counts[key]=0;pendingText='';pendingSince=0;partialSpeech='';committedText='';showTranscript();$('feed').replaceChildren();$('activity').replaceChildren();$('phase').textContent='Ready';refresh();message('Session cleared.');};
+$('start-over').onclick=()=>{
+ sessionId++;
+ recording=false;stopping=false;recordingStarted=0;
+ clearTimeout(stopTimer);clearTimeout(reconnectTimer);
+ cleanupAudio();socket?.close();socket=null;
+ for(const controller of workers.values())controller.abort();
+ workers.clear();busy=false;
+ $('save-local').checked=false;
+ $('inflight').replaceChildren();$('transcript').textContent='';
+ $('text').value='';$('verdict-filter').value='all';
+ $('mic').disabled=false;$('mic').textContent='● Start listening';$('live').textContent='READY';
+ $('reset').onclick();
+ message('Fresh session ready. Press Start listening.');
+};
 $('display').onclick=()=>{const enabled=document.body.classList.toggle('display-mode');$('display').textContent=enabled?'Exit display mode':'Display mode';$('display').setAttribute('aria-pressed',String(enabled));};
 refresh();
 function shouldCommitSpeech(){const age=Date.now()-lastCommitAt;return !!partialSpeech.trim()&&(age>=4500||(age>=1800&&/[.!?]$/.test(partialSpeech.trim())));}
@@ -148,6 +163,7 @@ $('transcript-expander').ontoggle=()=>{if($('transcript-expander').open)showTran
 async function startupStep(promise,milliseconds,error){let timer;try{return await Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error(error)),milliseconds);})]);}finally{clearTimeout(timer);}}
 function cleanupAudio(){ $('mic-level').value=0;$('mic-level-label').textContent='Microphone idle';stream?.getTracks().forEach(t=>t.stop());stream=null;sourceNode?.disconnect();pcmNode?.disconnect();muteNode?.disconnect();if(audioContext&&audioContext.state!=='closed')audioContext.close().catch(()=>{});audioContext=null;}
 function stop(){
+ const stoppingSession=sessionId;
  if(recordingStarted){recordedMs+=Date.now()-recordingStarted;recordingStarted=0;}recording=false;stopping=true;clearTimeout(reconnectTimer);clearTimeout(stopTimer);cleanupAudio();const old=socket;socket=null;
  if(old?.readyState===WebSocket.OPEN){
   old.send(JSON.stringify({message_type:'input_audio_chunk',audio_base_64:btoa(String.fromCharCode(...new Uint8Array(3200))),commit:true,sample_rate:audioRate}));
@@ -155,7 +171,7 @@ function stop(){
  }else old?.close();
  $('mic').disabled=true;$('mic').textContent='● Start listening';$('live').textContent='PAUSED';refresh();
  $('reset').disabled=true;
- setTimeout(()=>{partialSpeech='';showTranscript();flushTranscript(true);drainResearch();stopping=false;if(!recording){$('mic').disabled=false;refresh();}},1600);
+ setTimeout(()=>{if(stoppingSession!==sessionId)return;partialSpeech='';showTranscript();flushTranscript(true);drainResearch();stopping=false;if(!recording){$('mic').disabled=false;refresh();}},1600);
 }
 async function startLive(){
  clearTimeout(reconnectTimer);

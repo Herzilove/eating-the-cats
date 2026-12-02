@@ -189,3 +189,13 @@ test('A later section starts while the earlier research stream is open',async()=
  await Promise.all([first,second]);
  assert.equal(vm.runInContext('workers.size',b.context),0);
 });
+test('Start over cancels live work and clears the session without a reload',async()=>{
+ const b=await browser();
+ vm.runInContext("recording=true;busy=true;committedText='Old words';pendingText='Old fragment';queue.enqueue('Old claim');workers.set(queue.current,new AbortController());",b.context);
+ const signal=vm.runInContext('[...workers.values()][0].signal',b.context);
+ b.get('start-over').onclick();
+ assert.equal(signal.aborted,true);
+ assert.equal(vm.runInContext("!busy&&!recording&&!queue.items.length&&!committedText&&!pendingText",b.context),true);
+ assert.equal(b.get('live').textContent,'READY');
+ assert.equal(b.get('mic').disabled,false);
+});
