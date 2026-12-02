@@ -20,10 +20,16 @@ function choose(blob) {
   selected=blob;
   previewURL=URL.createObjectURL(blob);
   preview.src=previewURL;
+  preview.alt='Selected presentation slide';
   preview.hidden=false;
 }
-file.addEventListener('change',()=>choose(file.files[0]));
-claim.addEventListener('input',resetResult);
+file.addEventListener('change',()=>{
+  if(!file.files[0])return;
+  choose(file.files[0]);
+  const caption=get('image-info');
+  if(caption)caption.textContent=selected?file.files[0].name:'Select another file';
+});
+claim.addEventListener('input',()=>{resetResult();if(get('sample-audio')){get('sample-audio').querySelector('audio').pause();get('sample-audio').hidden=true;}});
 function dataURL(blob){
   return new Promise((resolve,reject)=>{
     const reader=new FileReader();
@@ -48,18 +54,21 @@ form.addEventListener('submit',async event=>{
     for(const [tag,value] of [['h3',labels[record.verdict]],['blockquote',record.evidence],['p',record.explanation],['small',record.model]]) {
       const node=document.createElement(tag);node.textContent=value;result.append(node);
     }
+    result.dataset.verdict=record.verdict;
     result.hidden=false;
+    result.focus({preventScroll:true});
+    result.scrollIntoView({block:'nearest'});
     status.textContent='Compared against the uploaded slide.';
   }catch(error){if(revision===editing)status.textContent=error.message;}
   finally{submit.disabled=false;}
 });
 const labels={supported:'Slide supports the claim',contradicted:'Slide contradicts the claim',unclear:'Slide does not settle the claim'};
-if(new URLSearchParams(location.search).get('slide')==='demo'){
+if(get('record-claim')||new URLSearchParams(location.search).get('slide')==='demo'){
   get('slide-check').open=true;
   try {
     const [image,record]=await Promise.all([fetch('/jury-slide.png'),fetch('/jury-slide.json')]);
     if(!image.ok||!record.ok)throw Error();
     const [blob,saved]=await Promise.all([image.blob(),record.json()]);
-    if(!editing){choose(blob);claim.value=saved.claim;status.textContent='Jury example loaded. Compare to run a fresh audit.';}
+    if(!editing){choose(blob);claim.value=saved.claim;status.textContent='';}
   }catch{status.textContent='Example unavailable. Choose a slide to continue.';}
 }

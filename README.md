@@ -67,4 +67,4 @@ The default live view prioritizes detection, transcript, and evidence. Optional 
 
 ## Slide review
 
-Open **Compare a spoken claim with a slide** on the home page. Choose a PNG or JPEG up to 2 MB, copy the latest finalized transcript or enter a claim, then compare. The server sends pixels and transcript to Nemotron 3.5 Super VL. The jury example under /demo includes the benchmark slide, a synthesized test utterance transcribed with ElevenLabs Scribe v2, the recorded vision response and a link to run it again.
+The home page opens with the jury example ready to compare. Choose a PNG or JPEG up to 2 MB and record a statement for up to 30 seconds or type the claim. Use Live talk for continuous microphone capture and transcript review. The server sends pixels and transcript to Nemotron 3.5 Super VL. The jury example under /demo includes the benchmark slide, a synthesized test utterance transcribed with ElevenLabs Scribe v2, the recorded vision response and a link to run it again.
