@@ -1,0 +1,14 @@
+[
+ [4,"Networking revenue more than tripled between the two displayed quarters.","supported"],
+ [4,"Compute revenue was $11.0 billion in Q4 FY26.","contradicted"],
+ [4,"The share of networking revenue from Europe was above 20%.","unclear"],
+ [5,"GAAP gross margin rose by two percentage points year over year.","supported"],
+ [5,"Non-GAAP gross margin rose by two percentage points year over year.","contradicted"],
+ [5,"The inventory provision reduction alone contributed exactly one percentage point.","unclear"],
+ [8,"Free cash flow more than doubled between the two periods.","supported"],
+ [8,"Capital return rose from $4.1 billion to $8.1 billion.","contradicted"],
+ [8,"Exactly one billion dollars of Q4 FY26 capital return went to dividends.","unclear"],
+ [11,"The Q1 FY27 revenue outlook allows a range of plus or minus two percent around $78 billion.","supported"],
+ [11,"The Q1 FY27 gross margin outlook uses a range of plus or minus 50 percentage points.","contradicted"],
+ [11,"Actual Q1 FY27 revenue finished above the midpoint of guidance.","unclear"]
+]
