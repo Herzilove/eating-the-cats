@@ -1,47 +1,47 @@
 {
-  "started": "2026-12-02T10:20:28.376Z",
+  "started": "2026-12-02T11:30:38.810Z",
   "demo": [
     {
       "text": "Venus is hotter than Mercury.",
       "claim": "Venus is hotter than Mercury.",
       "verdict": "Supported",
       "urteil": "wahr",
-      "explanation": "Multiple sources confirm Venus has a higher average surface temperature than Mercury due to its thick CO2 atmosphere and runaway greenhouse effect, despite Mercury being closer to the Sun.",
-      "model": "nvidia/Nemotron-3_5-Lightning",
+      "explanation": "The snippets consistently report Venus's average surface temperature (~464–465°C) as higher than Mercury's (~167°C average, ~430°C daytime peak), attributing this to Venus's dense CO2 atmosphere and greenhouse effect.",
+      "model": "nvidia/Nemotron-3.5-Super-VL",
       "quote": "Venus is hotter than Mercury, even though Mercury is closer to the Sun.",
       "url": "https://www.sciencenewstoday.org/mercury-vs-venus-which-planet-is-hotter-and-why",
       "source_ids": [
         1
       ],
-      "latencyMs": 49086
+      "latencyMs": 14951
     },
     {
       "text": "Sydney is the capital of Australia.",
       "claim": "Sydney is the capital of Australia.",
       "verdict": "Contradicted",
       "urteil": "falsch",
-      "explanation": "The claim is contradicted by multiple sources identifying Canberra as Australia's capital.",
-      "model": "nvidia/Nemotron-3_5-Lightning",
-      "quote": "Canberra is the capital of Australia",
-      "url": "https://f4-mg.com/blog/what-is-the-capital-of-australia",
+      "explanation": "The sources consistently identify Canberra, not Sydney, as the capital of Australia.",
+      "model": "nvidia/Nemotron-3.5-Super-VL",
+      "quote": "The capital of Australia is Canberra",
+      "url": "https://www.britannica.com/question/What-is-the-capital-of-Australia",
       "source_ids": [
         1
       ],
-      "latencyMs": 26441
+      "latencyMs": 16161
     },
     {
       "text": "Extraterrestrial organisms exist beneath the ice of Europa.",
       "claim": "Extraterrestrial organisms exist beneath the ice of Europa.",
       "verdict": "Unverified",
       "urteil": "unbelegt",
-      "explanation": "The sources discuss the potential habitability of Europa's subsurface ocean but do not provide any evidence that extraterrestrial organisms actually exist there.",
-      "model": "nvidia/nemotron-3-super-120b-a12b",
-      "quote": "If alien creatures exist elsewhere in our solar system, they're most likely to be found on Europa, one of 16 moons orbiting Jupiter.",
-      "url": "https://www.sciencedaily.com/releases/2000/01/000128074937.htm",
+      "explanation": "Die Quellen belegen nur einen möglichen unterirdischen Ozean und Lebenspotenzial, nicht jedoch die tatsächliche Existenz außerirdischer Organismen unter Europas Eis.",
+      "model": "nvidia/Nemotron-3.5-Super-VL",
+      "quote": "possibilities of extraterrestrial life",
+      "url": "https://www.frontiersin.org/journals/astronomy-and-space-sciences/articles/10.3389/fspas.2025.1694079/full",
       "source_ids": [
         1
       ],
-      "latencyMs": 45554
+      "latencyMs": 21072
     }
   ]
 }
