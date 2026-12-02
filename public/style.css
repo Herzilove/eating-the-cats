@@ -34,4 +34,4 @@ body[data-view=live] .overview,body[data-view=live] .services,body[data-view=liv
 
 #transcript-interim:not(:empty)::before { content: "Provisional · "; font-size: .8em; }
 
-.example-link{align-self:center;color:var(--lime);padding:8px 12px;text-underline-offset:4px;font-size:14px}.claim blockquote{margin:8px 0 16px;padding-left:12px;border-left:2px solid var(--line);white-space:pre-wrap}.recording-dock:has(#mic:disabled) .example-link{display:none}
+.example-link{align-self:center;color:var(--lime);padding:8px 12px;text-underline-offset:4px;font-size:14px}.claim blockquote{margin:8px 0 16px;padding-left:12px;border-left:2px solid var(--line);white-space:pre-wrap}
