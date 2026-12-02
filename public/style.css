@@ -29,3 +29,5 @@ body[data-view=live] .overview,body[data-view=live] .services,body[data-view=liv
 .session-summary{margin:14px 0}.session-summary>summary{font-size:14px}.session-summary pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:13px;line-height:1.6;max-height:350px;overflow:auto}.session-summary .actions{flex-wrap:wrap}.session-summary button{font-size:12px}.session-summary .fine{font-size:12px}
 
 .practice-link{color:var(--ink,#f2efdf);text-decoration:none;padding:10px 12px;white-space:nowrap}header{flex-wrap:wrap}
+
+.slide-review{margin:1rem 0}.slide-review form{display:grid;gap:.65rem;margin-top:1rem}.slide-review img,.jury-slide{display:block;width:100%;max-width:760px;height:auto}.slide-review [hidden]{display:none}.slide-review textarea{min-height:5rem}.slide-review article{border-inline-start:3px solid currentColor;padding-inline-start:1rem}.slide-review summary{cursor:pointer}

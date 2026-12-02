@@ -308,3 +308,11 @@ $('session-summary').ontoggle=()=>{if($('session-summary').open)$('summary-text'
 $('save-session').onclick=()=>{const previous=$('save-local').checked;$('save-local').checked=true;if(persist())message('Session saved on this device. Autosave is on.');else $('save-local').checked=previous;};
 $('summary-restore').onclick=()=>{if(!busy&&!recording&&!stopping)$('restore').onclick();};
 $('download-summary').onclick=()=>{const blob=new Blob([sessionSummary()],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='eating-the-cats-summary-'+new Date().toISOString().replace(/[:.]/g,'-')+'.txt';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+document.getElementById('slide-transcript').onclick=()=>{
+ const field=document.getElementById('slide-claim');
+ if(!committedText.trim()){document.getElementById('slide-status').textContent='Start listening and finish a sentence, or paste a statement.';return;}
+ field.value=committedText.trim().slice(-4000);
+ field.dispatchEvent(new Event('input'));
+ field.focus();
+ document.getElementById('slide-status').textContent='Transcript copied. Select the statement you want to check.';
+};
