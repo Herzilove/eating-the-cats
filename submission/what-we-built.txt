@@ -3,4 +3,4 @@ Nebius Future Founders Hackathon · Best Use of NVIDIA Nemotron
 
 A moderator can paste a speaker's statement or capture a talk through ElevenLabs Scribe. Claim Auditor extracts checkable assertions, researches each one and streams evidence cards to the editor. Each completed card contains a verdict, a quotation, a source link and the name of the reviewing model. The evaluation page exposes individual outcomes, and three recorded audits can be replayed during a demo.
 
-The project builds on Eating the Cats, an existing live transcript and research interface. This entry adds the Lightning/Super audit pipeline, exact citation checks, matched benchmark tasks, measured results and a recorded demo.
+The project builds on Eating the Cats, an existing live transcript and research interface. This entry adds the Lightning extraction and Nemotron 3.5 Super VL evidence review, exact citation checks, matched benchmark tasks, measured results and a recorded demo.

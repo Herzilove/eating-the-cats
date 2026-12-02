@@ -8,7 +8,7 @@ Use Node.js 22.9+ and install dependencies with `npm ci`. Set `NEBIUS_API_KEY` a
 
 ## Agent and evaluation
 
-The browser streams newline-delimited JSON events from POST /api/audit. Lightning extracts claims and requests a Tavily search per claim. Lightning assesses the evidence and Super reviews difficult or unsubstantiated cases. The validator checks the verdict, source index and exact quote after whitespace normalization. Each invalid structured response gets one correction attempt. A failed check stays pending for the editor.
+The browser streams newline-delimited JSON events from POST /api/audit. Lightning extracts claims and requests a Tavily search per claim. Nemotron 3.5 Super VL reads the retrieved text passages and issues every final verdict. The validator checks the verdict, source index and exact quote after whitespace normalization. Each invalid structured response gets one correction attempt. A failed check stays pending for the editor.
 
 Visit /eval for the 30-case benchmark, or /demo to replay three recorded examples. Run `node --env-file=.env.local eval/run.mjs` to replace the measurements and `node eval/cache-demo.mjs` to rebuild the demo from successful runs. The benchmark uses live paid services. Run `node --test tests/*.test.mjs` for the offline suite.
 

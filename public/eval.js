@@ -1,4 +1,4 @@
-const short=model=>model.startsWith('nvidia/')?'Nemotron Lightning + Super':'GPT-OSS 120B';
+const short=model=>model.startsWith('nvidia/')?'Lightning + Nemotron 3.5 Super VL':'GPT-OSS 120B';
 function row(id,values) {
   const tr=document.querySelector('#'+id+' tbody').insertRow();
   for(const value of values){const td=tr.insertCell();if(value instanceof Node)td.append(value);else td.textContent=value;}
