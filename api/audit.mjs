@@ -13,7 +13,7 @@ export default async function handler(req,res) {
   res.setHeader('Cache-Control','no-store');
   const emit=(type,fields)=>{if(!res.destroyed)res.write(JSON.stringify({type,...fields})+'\n');};
   try {
-    const data=await audit({text,context,selectedClaims,emit,signal:AbortSignal.any([controller.signal,AbortSignal.timeout(285000)])});
+    const data=await audit({live:true,text,context,selectedClaims,emit,signal:AbortSignal.any([controller.signal,AbortSignal.timeout(285000)])});
     emit('result',{data});
   } catch {emit('error',{error:'Audit incomplete. Review completed claims and retry the remaining text.'});}
   finally {res.off('close',close);res.end();}

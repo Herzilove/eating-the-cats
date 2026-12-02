@@ -121,7 +121,7 @@ async function drainResearch(){
 function flushTranscript(force=false){
  const text=pendingText.trim();if(!text)return;
  const boundary=[...text.matchAll(/[.!?](?:\s+|$)/g)].at(-1);
- const end=force||!recording||Date.now()-pendingSince>=4000&&!boundary?text.length:boundary?boundary.index+boundary[0].length:0;
+ const end=force||!recording||Date.now()-pendingSince>=1500&&!boundary?text.length:boundary?boundary.index+boundary[0].length:0;
  if(end){queue.enqueue(text.slice(0,end),$('speaker').value);pendingText=text.slice(end).trim();pendingSince=pendingText?Date.now():0;}
  if(pendingText)scheduleResearch();
 }
@@ -132,7 +132,7 @@ $('cancel').onclick=()=>{clearTimeout(retryTimer);queue.paused=true;requestContr
 $('reset').onclick=()=>{if(busy||recording||stopping)return;clearTimeout(retryTimer);pendingCards=[];history=[];speakerStats={};recordedMs=0;requests=0;gaps=[];reconnects=0;clearTimeout(reconnectTimer);clearTimeout(researchTimer);researchTimer=null;queue.reset();seenClaims.clear();for(const key in counts)counts[key]=0;pendingText='';pendingSince=0;partialSpeech='';committedText='';showTranscript();$('feed').replaceChildren();$('activity').replaceChildren();$('phase').textContent='Ready';refresh();message('Session cleared.');};
 $('display').onclick=()=>{const enabled=document.body.classList.toggle('display-mode');$('display').textContent=enabled?'Exit display mode':'Display mode';$('display').setAttribute('aria-pressed',String(enabled));};
 refresh();
-function shouldCommitSpeech(){return !!partialSpeech.trim()&&Date.now()-lastCommitAt>=7000;}
+function shouldCommitSpeech(){return !!partialSpeech.trim()&&Date.now()-lastCommitAt>=4500;}
 function showTranscript(partial=''){
  const preview=$('transcript-preview');
  $('transcript-final').textContent=committedText.slice(-280)+(partial&&committedText?' ':'');
@@ -180,7 +180,7 @@ async function startLive(){
   message('Requesting a secure transcription connection…');
   const {token}=await post('/api/scribe-token',{});if(!recording||id!==sessionId)return;
   await startupStep(audioContext.audioWorklet.addModule('/pcm-worklet.js'),10000,'Audio processing could not load. Reload the page and try again.');if(!recording||id!==sessionId)return;
-  const rate=audioContext.sampleRate;audioRate=rate;const url=new URL('wss://api.elevenlabs.io/v1/speech-to-text/realtime');url.search=new URLSearchParams({model_id:'scribe_v2_realtime',token,audio_format:`pcm_${rate}`,commit_strategy:'vad',vad_silence_threshold_secs:'0.7'});applySpeechOptions(url.searchParams);
+  const rate=audioContext.sampleRate;audioRate=rate;const url=new URL('wss://api.elevenlabs.io/v1/speech-to-text/realtime');url.search=new URLSearchParams({model_id:'scribe_v2_realtime',token,audio_format:`pcm_${rate}`,commit_strategy:'manual'});applySpeechOptions(url.searchParams);
   const ws=new WebSocket(url);socket=ws;lastCommitAt=Date.now();partialSpeech='';showTranscript();
   const connectionTimer=setTimeout(()=>{if(ws.readyState===WebSocket.CONNECTING){message('Live connection timed out. Please retry.');stop();}},15000);
   ws.onopen=()=>{clearTimeout(connectionTimer);if(!recording||id!==sessionId){ws.close();return;}sourceNode=audioContext.createMediaStreamSource(stream);pcmNode=new AudioWorkletNode(audioContext,'pcm-stream');muteNode=audioContext.createGain();muteNode.gain.value=0;sourceNode.connect(pcmNode);pcmNode.connect(muteNode);muteNode.connect(audioContext.destination);pcmNode.port.onmessage=event=>{if(ws.readyState!==WebSocket.OPEN||!recording)return;if(ws.bufferedAmount>256000){message('Audio connection is too slow. Please retry.');stop();return;}updateInputLevel(event.data);const bytes=new Uint8Array(event.data);let binary='';for(const byte of bytes)binary+=String.fromCharCode(byte);const commit=shouldCommitSpeech();if(commit)lastCommitAt=Date.now();ws.send(JSON.stringify({message_type:'input_audio_chunk',audio_base_64:btoa(binary),sample_rate:rate,...(commit?{commit:true}:{})}));};recordingStarted=Date.now();$('live').textContent='LIVE';message('Speak now. Your confirmed words will appear below as the evidence checks run.');stopTimer=setTimeout(stop,Math.max(1,Number($('duration').value)*60000-recordedMs));};
