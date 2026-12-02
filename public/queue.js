@@ -14,7 +14,7 @@ export class ResearchQueue {
     for(const part of pieces){
       const key=JSON.stringify([speaker,part.replace(/\s+/g,' ').trim()]);
       const original=this.sections.find(x=>x.key===key&&!x.duplicate);
-      const context=this.sections.filter(s=>!s.duplicate&&!s.parent&&s.speaker===speaker).slice(-3).map(s=>s.text).join(' ').slice(-1200);
+      const context=this.sections.filter(s=>!s.duplicate&&!s.parent&&s.speaker===speaker).slice(-12).map(s=>s.text).join(' ').slice(-4800);
       const section={id:this.sections.length+1,text:part,speaker,key,context,status:'Waiting',createdAt:new Date().toISOString()};
       if(original){section.duplicate=original.id;section.status='Repeated section';this.sections.push(section);}
       else{this.sections.push(section);this.items.push(section);}

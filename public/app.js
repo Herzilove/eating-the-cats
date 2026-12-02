@@ -121,18 +121,18 @@ async function drainResearch(){
 function flushTranscript(force=false){
  const text=pendingText.trim();if(!text)return;
  const boundary=[...text.matchAll(/[.!?](?:\s+|$)/g)].at(-1);
- const end=force||!recording||Date.now()-pendingSince>=8000?text.length:boundary?boundary.index+boundary[0].length:0;
+ const end=force||!recording||Date.now()-pendingSince>=4000&&!boundary?text.length:boundary?boundary.index+boundary[0].length:0;
  if(end){queue.enqueue(text.slice(0,end),$('speaker').value);pendingText=text.slice(end).trim();pendingSince=pendingText?Date.now():0;}
  if(pendingText)scheduleResearch();
 }
-function scheduleResearch(){if(!researchTimer)researchTimer=setTimeout(()=>{researchTimer=null;drainResearch();},1200);}
+function scheduleResearch(){if(!researchTimer)researchTimer=setTimeout(()=>{researchTimer=null;drainResearch();},250);}
 $('check').onclick=()=>{const text=$('text').value.trim();if(!text){message('Enter a factual statement first.');return;}queue.enqueue(text,$('speaker').value);drainResearch();};
 $('retry').onclick=()=>{if(busy)return;queue.retryFailed();drainResearch();};
 $('cancel').onclick=()=>{clearTimeout(retryTimer);queue.paused=true;requestController?.abort();};
 $('reset').onclick=()=>{if(busy||recording||stopping)return;clearTimeout(retryTimer);pendingCards=[];history=[];speakerStats={};recordedMs=0;requests=0;gaps=[];reconnects=0;clearTimeout(reconnectTimer);clearTimeout(researchTimer);researchTimer=null;queue.reset();seenClaims.clear();for(const key in counts)counts[key]=0;pendingText='';pendingSince=0;partialSpeech='';committedText='';showTranscript();$('feed').replaceChildren();$('activity').replaceChildren();$('phase').textContent='Ready';refresh();message('Session cleared.');};
 $('display').onclick=()=>{const enabled=document.body.classList.toggle('display-mode');$('display').textContent=enabled?'Exit display mode':'Display mode';$('display').setAttribute('aria-pressed',String(enabled));};
 refresh();
-function shouldCommitSpeech(){return !!partialSpeech.trim()&&Date.now()-lastCommitAt>=20000;}
+function shouldCommitSpeech(){return !!partialSpeech.trim()&&Date.now()-lastCommitAt>=7000;}
 function showTranscript(partial=''){
  const preview=$('transcript-preview');
  $('transcript-final').textContent=committedText.slice(-280)+(partial&&committedText?' ':'');
