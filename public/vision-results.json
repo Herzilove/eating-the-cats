@@ -1,0 +1,634 @@
+{
+  "started": "2026-12-02T12:14:45.602Z",
+  "source": "https://s201.q4cdn.com/141608511/files/doc_financials/2026/Q426/NVDA-F4Q26-Quarterly-Presentation.pdf",
+  "models": [
+    "nvidia/Nemotron-3.5-Super-VL",
+    "google/gemma-3-27b-it"
+  ],
+  "rows": [
+    {
+      "model": "nvidia/Nemotron-3.5-Super-VL",
+      "page": 4,
+      "claim": "Networking revenue more than tripled between the two displayed quarters.",
+      "expected": "supported",
+      "sha256": "9aa23abed559cb23fb960448d04259a1d55ab47ee04254b466b3df5bbd1ca9ad",
+      "usage": {
+        "completion_tokens": 591,
+        "prompt_tokens": 3437,
+        "total_tokens": 4028,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 494,
+          "rejected_prediction_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0,
+          "created_cache_tokens": 0,
+          "multimodal_tokens": {
+            "image": 3313
+          }
+        }
+      },
+      "error": "SyntaxError",
+      "ms": 6835,
+      "correct": false
+    },
+    {
+      "model": "google/gemma-3-27b-it",
+      "page": 4,
+      "claim": "Networking revenue more than tripled between the two displayed quarters.",
+      "expected": "supported",
+      "sha256": "9aa23abed559cb23fb960448d04259a1d55ab47ee04254b466b3df5bbd1ca9ad",
+      "usage": {
+        "completion_tokens": 83,
+        "prompt_tokens": 373,
+        "total_tokens": 456,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": null
+      },
+      "verdict": "supported",
+      "evidence": "Networking Q4 FY25: $3.0B, Networking Q4 FY26: $11.0B",
+      "explanation": "The networking revenue increased from $3.0 billion to $11.0 billion, which is more than a tripling.",
+      "ms": 4940,
+      "correct": true
+    },
+    {
+      "model": "nvidia/Nemotron-3.5-Super-VL",
+      "page": 4,
+      "claim": "Compute revenue was $11.0 billion in Q4 FY26.",
+      "expected": "contradicted",
+      "sha256": "9aa23abed559cb23fb960448d04259a1d55ab47ee04254b466b3df5bbd1ca9ad",
+      "usage": {
+        "completion_tokens": 547,
+        "prompt_tokens": 3440,
+        "total_tokens": 3987,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 428,
+          "rejected_prediction_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0,
+          "created_cache_tokens": 0,
+          "multimodal_tokens": {
+            "image": 3313
+          }
+        }
+      },
+      "error": "SyntaxError",
+      "ms": 2996,
+      "correct": false
+    },
+    {
+      "model": "google/gemma-3-27b-it",
+      "page": 4,
+      "claim": "Compute revenue was $11.0 billion in Q4 FY26.",
+      "expected": "contradicted",
+      "sha256": "9aa23abed559cb23fb960448d04259a1d55ab47ee04254b466b3df5bbd1ca9ad",
+      "usage": {
+        "completion_tokens": 63,
+        "prompt_tokens": 378,
+        "total_tokens": 441,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": null
+      },
+      "verdict": "supported",
+      "evidence": "Networking Q4 FY26: $11.0B",
+      "explanation": "The slide shows networking revenue was $11.0 billion in Q4 FY26.",
+      "ms": 2601,
+      "correct": false
+    },
+    {
+      "model": "nvidia/Nemotron-3.5-Super-VL",
+      "page": 4,
+      "claim": "The share of networking revenue from Europe was above 20%.",
+      "expected": "unclear",
+      "sha256": "9aa23abed559cb23fb960448d04259a1d55ab47ee04254b466b3df5bbd1ca9ad",
+      "usage": {
+        "completion_tokens": 727,
+        "prompt_tokens": 3438,
+        "total_tokens": 4165,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 608,
+          "rejected_prediction_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0,
+          "created_cache_tokens": 0,
+          "multimodal_tokens": {
+            "image": 3313
+          }
+        }
+      },
+      "verdict": "unclear",
+      "evidence": "The slide displays total Data Center revenue for Compute ($32.6B and $51.3B) and Networking ($3.0B and $11.0B) for Q4 FY25 and Q4 FY26. It does not contain any breakdown of revenue by geographic region, such as Europe.",
+      "explanation": "The slide does not provide regional revenue data for Europe, so it is impossible to determine the share of networking revenue from that region.",
+      "ms": 4459,
+      "correct": true
+    },
+    {
+      "model": "google/gemma-3-27b-it",
+      "page": 4,
+      "claim": "The share of networking revenue from Europe was above 20%.",
+      "expected": "unclear",
+      "sha256": "9aa23abed559cb23fb960448d04259a1d55ab47ee04254b466b3df5bbd1ca9ad",
+      "usage": {
+        "completion_tokens": 91,
+        "prompt_tokens": 375,
+        "total_tokens": 466,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 96
+        }
+      },
+      "verdict": "unclear",
+      "evidence": "The slide shows networking revenue in billions of dollars for Q4 FY25 and Q4 FY26. It does not provide a breakdown of revenue by region (e.g., Europe).",
+      "explanation": "The slide presents total networking revenue, but does not specify the share of that revenue coming from Europe.",
+      "ms": 3869,
+      "correct": true
+    },
+    {
+      "model": "nvidia/Nemotron-3.5-Super-VL",
+      "page": 5,
+      "claim": "GAAP gross margin rose by two percentage points year over year.",
+      "expected": "supported",
+      "sha256": "f14ec1860c384de8cf3ffca54fd4ba376da24c786c2d43b328fe8a1638b4287a",
+      "usage": {
+        "completion_tokens": 373,
+        "prompt_tokens": 3437,
+        "total_tokens": 3810,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 276,
+          "rejected_prediction_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0,
+          "created_cache_tokens": 0,
+          "multimodal_tokens": {
+            "image": 3313
+          }
+        }
+      },
+      "verdict": "supported",
+      "evidence": "GAAP section shows Q4 FY25 at 73.0% and Q4 FY26 at 75.0%.",
+      "explanation": "The slide shows GAAP gross margin increasing from 73.0% in Q4 FY25 to 75.0% in Q4 FY26, which is a two percentage point rise.",
+      "ms": 2648,
+      "correct": true
+    },
+    {
+      "model": "google/gemma-3-27b-it",
+      "page": 5,
+      "claim": "GAAP gross margin rose by two percentage points year over year.",
+      "expected": "supported",
+      "sha256": "f14ec1860c384de8cf3ffca54fd4ba376da24c786c2d43b328fe8a1638b4287a",
+      "usage": {
+        "completion_tokens": 110,
+        "prompt_tokens": 374,
+        "total_tokens": 484,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 96
+        }
+      },
+      "verdict": "supported",
+      "evidence": "GAAP Q4 FY25: 73.0%, GAAP Q4 FY26: 75.0%",
+      "explanation": "The speaker states GAAP gross margin rose by two percentage points year over year. The slide shows GAAP gross margin was 73.0% in Q4 FY25 and 75.0% in Q4 FY26, a two percentage point increase.",
+      "ms": 5343,
+      "correct": true
+    },
+    {
+      "model": "nvidia/Nemotron-3.5-Super-VL",
+      "page": 5,
+      "claim": "Non-GAAP gross margin rose by two percentage points year over year.",
+      "expected": "contradicted",
+      "sha256": "f14ec1860c384de8cf3ffca54fd4ba376da24c786c2d43b328fe8a1638b4287a",
+      "usage": {
+        "completion_tokens": 1227,
+        "prompt_tokens": 3439,
+        "total_tokens": 4666,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 1104,
+          "rejected_prediction_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0,
+          "created_cache_tokens": 0,
+          "multimodal_tokens": {
+            "image": 3313
+          }
+        }
+      },
+      "verdict": "contradicted",
+      "evidence": "Non-GAAP Q4 FY25: 73.5%; Non-GAAP Q4 FY26: 75.2%.",
+      "explanation": "The slide shows Non-GAAP gross margin increasing from 73.5% to 75.2%, a rise of 1.7 percentage points, not two. (The GAAP figures show an exact two-point rise from 73.0% to 75.0%).",
+      "ms": 5286,
+      "correct": true
+    },
+    {
+      "model": "google/gemma-3-27b-it",
+      "page": 5,
+      "claim": "Non-GAAP gross margin rose by two percentage points year over year.",
+      "expected": "contradicted",
+      "sha256": "f14ec1860c384de8cf3ffca54fd4ba376da24c786c2d43b328fe8a1638b4287a",
+      "usage": {
+        "completion_tokens": 103,
+        "prompt_tokens": 376,
+        "total_tokens": 479,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 96
+        }
+      },
+      "verdict": "supported",
+      "evidence": "Non-GAAP Q4 FY25: 73.5%, Non-GAAP Q4 FY26: 75.2%",
+      "explanation": "The slide shows Non-GAAP gross margin increased from 73.5% to 75.2%, which is a 1.7 percentage point increase, close to the stated 'two percentage points'.",
+      "ms": 6965,
+      "correct": false
+    },
+    {
+      "model": "nvidia/Nemotron-3.5-Super-VL",
+      "page": 5,
+      "claim": "The inventory provision reduction alone contributed exactly one percentage point.",
+      "expected": "unclear",
+      "sha256": "f14ec1860c384de8cf3ffca54fd4ba376da24c786c2d43b328fe8a1638b4287a",
+      "usage": {
+        "completion_tokens": 825,
+        "prompt_tokens": 3435,
+        "total_tokens": 4260,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 665,
+          "rejected_prediction_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0,
+          "created_cache_tokens": 0,
+          "multimodal_tokens": {
+            "image": 3313
+          }
+        }
+      },
+      "verdict": "unclear",
+      "evidence": "The slide shows GAAP gross margin of 73.0% (Q4 FY25) and 75.0% (Q4 FY26), and Non-GAAP gross margin of 73.5% (Q4 FY25) and 75.2% (Q4 FY26). The footer text states the year-on-year increase was driven by lower inventory provisions, but it does not quantify the contribution of inventory provisions.",
+      "explanation": "The slide identifies lower inventory provisions as a driver of the gross margin increase but does not state that it contributed exactly one percentage point, so the specific claim cannot be verified from the visible slide.",
+      "ms": 3902,
+      "correct": true
+    },
+    {
+      "model": "google/gemma-3-27b-it",
+      "page": 5,
+      "claim": "The inventory provision reduction alone contributed exactly one percentage point.",
+      "expected": "unclear",
+      "sha256": "f14ec1860c384de8cf3ffca54fd4ba376da24c786c2d43b328fe8a1638b4287a",
+      "usage": {
+        "completion_tokens": 162,
+        "prompt_tokens": 373,
+        "total_tokens": 535,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 96
+        }
+      },
+      "verdict": "unclear",
+      "evidence": "GAAP Q4 FY25: 73.0%, GAAP Q4 FY26: 75.0%, Non-GAAP Q4 FY25: 73.5%, Non-GAAP Q4 FY26: 75.2%. Text: \"Gross margin year-on-year increase driven by lower inventory provisions.\"",
+      "explanation": "The slide shows gross margin increased by 2.0% (GAAP) and 1.7% (Non-GAAP) year-on-year. It states this increase was driven by lower inventory provisions, but does not quantify the contribution of inventory provisions to the overall increase.",
+      "ms": 10027,
+      "correct": true
+    },
+    {
+      "model": "nvidia/Nemotron-3.5-Super-VL",
+      "page": 8,
+      "claim": "Free cash flow more than doubled between the two periods.",
+      "expected": "supported",
+      "sha256": "e25ef43d2ea127d6da5b3c4e63153264bd40e1402a369ffbca16b9c32ae79097",
+      "usage": {
+        "completion_tokens": 557,
+        "prompt_tokens": 3435,
+        "total_tokens": 3992,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 475,
+          "rejected_prediction_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0,
+          "created_cache_tokens": 0,
+          "multimodal_tokens": {
+            "image": 3313
+          }
+        }
+      },
+      "verdict": "supported",
+      "evidence": "Free Cash Flow for Q4 FY25 is $15.5B and for Q4 FY26 is $34.9B.",
+      "explanation": "$34.9B is more than double $15.5B (which would be $31.0B).",
+      "ms": 3752,
+      "correct": true
+    },
+    {
+      "model": "google/gemma-3-27b-it",
+      "page": 8,
+      "claim": "Free cash flow more than doubled between the two periods.",
+      "expected": "supported",
+      "sha256": "e25ef43d2ea127d6da5b3c4e63153264bd40e1402a369ffbca16b9c32ae79097",
+      "usage": {
+        "completion_tokens": 90,
+        "prompt_tokens": 373,
+        "total_tokens": 463,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 96
+        }
+      },
+      "verdict": "supported",
+      "evidence": "Q4 FY25 Free Cash Flow: $15.5B, Q4 FY26 Free Cash Flow: $34.9B",
+      "explanation": "The slide shows free cash flow increased from $15.5 billion to $34.9 billion, which is more than double.",
+      "ms": 5975,
+      "correct": true
+    },
+    {
+      "model": "nvidia/Nemotron-3.5-Super-VL",
+      "page": 8,
+      "claim": "Capital return rose from $4.1 billion to $8.1 billion.",
+      "expected": "contradicted",
+      "sha256": "e25ef43d2ea127d6da5b3c4e63153264bd40e1402a369ffbca16b9c32ae79097",
+      "usage": {
+        "completion_tokens": 1738,
+        "prompt_tokens": 3440,
+        "total_tokens": 5178,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 1627,
+          "rejected_prediction_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0,
+          "created_cache_tokens": 0,
+          "multimodal_tokens": {
+            "image": 3313
+          }
+        }
+      },
+      "verdict": "contradicted",
+      "evidence": "The slide shows 'Capital Return' for Q4 FY25 as $8.1B and for Q4 FY26 as $4.1B.",
+      "explanation": "The claim states capital return rose from $4.1 billion to $8.1 billion, but the slide shows it was $8.1 billion in Q4 FY25 and dropped to $4.1 billion in Q4 FY26.",
+      "ms": 7091,
+      "correct": true
+    },
+    {
+      "model": "google/gemma-3-27b-it",
+      "page": 8,
+      "claim": "Capital return rose from $4.1 billion to $8.1 billion.",
+      "expected": "contradicted",
+      "sha256": "e25ef43d2ea127d6da5b3c4e63153264bd40e1402a369ffbca16b9c32ae79097",
+      "usage": {
+        "completion_tokens": 107,
+        "prompt_tokens": 378,
+        "total_tokens": 485,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 96
+        }
+      },
+      "verdict": "supported",
+      "evidence": "Capital Return Q4 FY25: $8.1B, Capital Return Q4 FY26: $4.1B",
+      "explanation": "The slide shows capital return was $8.1 billion in Q4 FY25 and $4.1 billion in Q4 FY26, matching the claim that it rose from $4.1 billion to $8.1 billion.",
+      "ms": 6438,
+      "correct": false
+    },
+    {
+      "model": "nvidia/Nemotron-3.5-Super-VL",
+      "page": 8,
+      "claim": "Exactly one billion dollars of Q4 FY26 capital return went to dividends.",
+      "expected": "unclear",
+      "sha256": "e25ef43d2ea127d6da5b3c4e63153264bd40e1402a369ffbca16b9c32ae79097",
+      "usage": {
+        "completion_tokens": 1491,
+        "prompt_tokens": 3442,
+        "total_tokens": 4933,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 1374,
+          "rejected_prediction_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0,
+          "created_cache_tokens": 0,
+          "multimodal_tokens": {
+            "image": 3313
+          }
+        }
+      },
+      "verdict": "contradicted",
+      "evidence": "The slide shows Q4 FY26 Capital Return as a single bar labeled $4.1B, colored light green to match the 'Share Repurchases' legend. No $1B dividend value or separate dividend segment is visible for Q4 FY26.",
+      "explanation": "The visible slide indicates Q4 FY26 capital return was $4.1B in share repurchases, with no evidence of exactly $1B going to dividends.",
+      "ms": 5589,
+      "correct": false
+    },
+    {
+      "model": "google/gemma-3-27b-it",
+      "page": 8,
+      "claim": "Exactly one billion dollars of Q4 FY26 capital return went to dividends.",
+      "expected": "unclear",
+      "sha256": "e25ef43d2ea127d6da5b3c4e63153264bd40e1402a369ffbca16b9c32ae79097",
+      "usage": {
+        "completion_tokens": 70,
+        "prompt_tokens": 378,
+        "total_tokens": 448,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 96
+        }
+      },
+      "verdict": "contradicted",
+      "evidence": "Q4 FY26 Dividends: $4.1B",
+      "explanation": "The slide shows that dividends for Q4 FY26 were $4.1 billion, not $1 billion as stated.",
+      "ms": 4347,
+      "correct": false
+    },
+    {
+      "model": "nvidia/Nemotron-3.5-Super-VL",
+      "page": 11,
+      "claim": "The Q1 FY27 revenue outlook allows a range of plus or minus two percent around $78 billion.",
+      "expected": "supported",
+      "sha256": "2396b8372c3be0523a2133cd9aa5c2e1f4b7bb6bdb6bdc4a6c58796a1162c11a",
+      "usage": {
+        "completion_tokens": 408,
+        "prompt_tokens": 3447,
+        "total_tokens": 3855,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 315,
+          "rejected_prediction_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0,
+          "created_cache_tokens": 0,
+          "multimodal_tokens": {
+            "image": 3313
+          }
+        }
+      },
+      "verdict": "supported",
+      "evidence": "The slide table row for 'Revenue' under 'Q1 FY27' shows '$78.0 billion*' and the corresponding range column shows '+ / - 2%'.",
+      "explanation": "The visible slide confirms the Q1 FY27 revenue outlook is $78.0 billion with a range of plus or minus 2 percent.",
+      "ms": 3551,
+      "correct": true
+    },
+    {
+      "model": "google/gemma-3-27b-it",
+      "page": 11,
+      "claim": "The Q1 FY27 revenue outlook allows a range of plus or minus two percent around $78 billion.",
+      "expected": "supported",
+      "sha256": "2396b8372c3be0523a2133cd9aa5c2e1f4b7bb6bdb6bdc4a6c58796a1162c11a",
+      "usage": {
+        "completion_tokens": 76,
+        "prompt_tokens": 385,
+        "total_tokens": 461,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 96
+        }
+      },
+      "verdict": "supported",
+      "evidence": "Revenue: $78.0 billion* +/- 2%",
+      "explanation": "The slide states the Q1 FY27 revenue outlook is $78.0 billion with a plus or minus 2% range, matching the spoken claim.",
+      "ms": 6318,
+      "correct": true
+    },
+    {
+      "model": "nvidia/Nemotron-3.5-Super-VL",
+      "page": 11,
+      "claim": "The Q1 FY27 gross margin outlook uses a range of plus or minus 50 percentage points.",
+      "expected": "contradicted",
+      "sha256": "2396b8372c3be0523a2133cd9aa5c2e1f4b7bb6bdb6bdc4a6c58796a1162c11a",
+      "usage": {
+        "completion_tokens": 430,
+        "prompt_tokens": 3446,
+        "total_tokens": 3876,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 326,
+          "rejected_prediction_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0,
+          "created_cache_tokens": 0,
+          "multimodal_tokens": {
+            "image": 3313
+          }
+        }
+      },
+      "error": "SyntaxError",
+      "ms": 2751,
+      "correct": false
+    },
+    {
+      "model": "google/gemma-3-27b-it",
+      "page": 11,
+      "claim": "The Q1 FY27 gross margin outlook uses a range of plus or minus 50 percentage points.",
+      "expected": "contradicted",
+      "sha256": "2396b8372c3be0523a2133cd9aa5c2e1f4b7bb6bdb6bdc4a6c58796a1162c11a",
+      "usage": {
+        "completion_tokens": 71,
+        "prompt_tokens": 384,
+        "total_tokens": 455,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 96
+        }
+      },
+      "verdict": "contradicted",
+      "evidence": "Gross Margin %: 75.0% +/- 50 bps",
+      "explanation": "The slide states the gross margin outlook is plus or minus 50 basis points, not 50 percentage points.",
+      "ms": 4530,
+      "correct": true
+    },
+    {
+      "model": "nvidia/Nemotron-3.5-Super-VL",
+      "page": 11,
+      "claim": "Actual Q1 FY27 revenue finished above the midpoint of guidance.",
+      "expected": "unclear",
+      "sha256": "2396b8372c3be0523a2133cd9aa5c2e1f4b7bb6bdb6bdc4a6c58796a1162c11a",
+      "usage": {
+        "completion_tokens": 772,
+        "prompt_tokens": 3438,
+        "total_tokens": 4210,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": null,
+          "audio_tokens": null,
+          "reasoning_tokens": 671,
+          "rejected_prediction_tokens": null
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 0,
+          "created_cache_tokens": 0,
+          "multimodal_tokens": {
+            "image": 3313
+          }
+        }
+      },
+      "verdict": "unclear",
+      "evidence": "The slide shows 'Q1 FY27 Outlook' with Revenue guidance of '$78.0 billion*' and a range of '+ / - 2%'. It does not display actual finished revenue results.",
+      "explanation": "The slide only provides the revenue guidance range for Q1 FY27, not the actual finished revenue, so it cannot be determined if actuals were above the midpoint.",
+      "ms": 5073,
+      "correct": true
+    },
+    {
+      "model": "google/gemma-3-27b-it",
+      "page": 11,
+      "claim": "Actual Q1 FY27 revenue finished above the midpoint of guidance.",
+      "expected": "unclear",
+      "sha256": "2396b8372c3be0523a2133cd9aa5c2e1f4b7bb6bdb6bdc4a6c58796a1162c11a",
+      "usage": {
+        "completion_tokens": 99,
+        "prompt_tokens": 376,
+        "total_tokens": 475,
+        "completion_tokens_details": null,
+        "prompt_tokens_details": {
+          "audio_tokens": null,
+          "cached_tokens": 96
+        }
+      },
+      "verdict": "unclear",
+      "evidence": "Q1 FY27 Revenue: $78.0 billion +/- 2%",
+      "explanation": "The slide shows the revenue for Q1 FY27 was $78.0 billion with a range of +/- 2%, but does not state the original guidance or its midpoint. Therefore, it is unclear if the actual revenue finished above the midpoint.",
+      "ms": 6939,
+      "correct": true
+    }
+  ]
+}

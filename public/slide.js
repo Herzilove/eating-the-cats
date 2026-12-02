@@ -66,9 +66,10 @@ const labels={supported:'Slide supports the claim',contradicted:'Slide contradic
 if(get('record-claim')||new URLSearchParams(location.search).get('slide')==='demo'){
   get('slide-check').open=true;
   try {
-    const [image,record]=await Promise.all([fetch('/jury-slide.png'),fetch('/jury-slide.json')]);
+    const margin=new URLSearchParams(location.search).get('slide')==='margin';
+    const [image,record]=await Promise.all([fetch(margin?'/vision/slide-5.jpg':'/jury-slide.png'),fetch(margin?'/vision-results.json':'/jury-slide.json')]);
     if(!image.ok||!record.ok)throw Error();
     const [blob,saved]=await Promise.all([image.blob(),record.json()]);
-    if(!editing){choose(blob);claim.value=saved.claim;status.textContent='';}
+    if(!editing){choose(blob);claim.value=margin?saved.rows.find(row=>row.page===5&&row.claim.startsWith('Non-GAAP')).claim:saved.claim;if(margin){get('sample-audio').hidden=true;get('image-info').textContent='NVIDIA Q4 FY26 quarterly presentation · slide 5';preview.alt='NVIDIA quarterly gross margin comparison';}status.textContent='';}
   }catch{status.textContent='Example unavailable. Choose a slide to continue.';}
 }

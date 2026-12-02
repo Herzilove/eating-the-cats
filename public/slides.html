@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Claim Auditor · Slide review</title><link rel="stylesheet" href="/review.css"></head>
+<body><header><nav><a class="brand" href="/">Claim Auditor</a><div class="links"><a href="/">Live talk</a><a href="/eval">Evaluation</a><a href="/demo">Recorded demos</a></div></nav></header>
+<main id="slide-check"><div class="intro"><h1>Does the slide support<br>the speaker’s claim?</h1><p>Listen to the example, then run a live comparison. You can also upload a slide and record your own statement.</p></div>
+<form id="slide-form"><div class="spread">
+<section class="source"><div class="section-title"><h2>Presentation slide</h2><label class="upload" for="slide-file">Upload slide<input id="slide-file" type="file" accept="image/png,image/jpeg" aria-describedby="image-info"></label></div>
+<figure><img id="slide-preview" src="/jury-slide.png" alt="Claim Auditor benchmark slide with verdict accuracy, median time and cost for Nemotron and GPT-OSS"><figcaption id="image-info">Jury example · Benchmark presentation, slide 5</figcaption></figure>
+<p class="hint">Accepts PNG or JPEG up to 2 MB.</p></section>
+<section class="statement"><h2><label for="slide-claim">Spoken claim</label></h2>
+<div id="sample-audio"><audio controls preload="metadata" src="/jury-claim.wav" aria-label="Play the example statement"></audio><p class="hint">Example narration · synthetic voice</p></div>
+<textarea id="slide-claim" required maxlength="4000" rows="3" placeholder="Type a statement or record one below."></textarea>
+<button type="button" class="quiet" id="record-claim">Record my claim</button><span id="record-status" role="status"></span>
+<p class="privacy">Recording uses ElevenLabs. Comparing sends the displayed slide and statement to Nebius.</p>
+<button type="submit" id="slide-submit">Compare with slide <span aria-hidden="true">→</span></button>
+<p id="slide-status" role="status"></p></section></div>
+<article id="slide-result" aria-live="polite" tabindex="-1" hidden></article></form>
+<footer><span>Claim Auditor</span><a href="/demo">View a recorded verdict</a></footer>
+</main><script type="module" src="/slide.js"></script><script type="module" src="/record-claim.js"></script></body></html>
