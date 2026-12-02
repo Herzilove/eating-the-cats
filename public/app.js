@@ -85,13 +85,13 @@ function render(data,speaker,remember=true){
    const a=document.createElement('a');a.href=url.href;a.target='_blank';a.rel='noopener noreferrer';a.textContent=`[${id}] ${s.title}`;card.append(a);
    if(s.excerpt){const details=document.createElement('details');const summary=document.createElement('summary');summary.textContent='View source excerpt';const excerpt=document.createElement('p');excerpt.textContent=s.excerpt;details.append(summary,excerpt);card.append(details);}
   }
-  const meta=document.createElement('div');meta.className='meta';meta.textContent=`${speaker||'Speaker'} · ${new Date(data.checkedAt).toLocaleTimeString()} · ${data.searches.length} searches${data.cached?' · cached result':''}`;card.append(meta);if(seenClaims.size===1){$('feed').prepend(card);}else{pendingCards.push(card);}applyFilter();
+  const meta=document.createElement('div');meta.className='meta';meta.textContent=`${speaker||'Speaker'} · ${new Date(data.checkedAt).toLocaleTimeString()} · ${data.searches.length} searches${data.cached?' · cached result':''}`;if(c.model)meta.textContent+=" · "+c.model;card.append(meta);if(seenClaims.size===1){$('feed').prepend(card);}else{pendingCards.push(card);}applyFilter();
  const owner=speaker||'Unknown';speakerStats[owner]??={};speakerStats[owner][c.verdict]=(speakerStats[owner][c.verdict]||0)+1;
  }
  refresh();
 }
 async function research(text,signal,onClaim=()=>{},selectedClaims,context){
- const response=await fetch('/api/check',{method:'POST',headers:{...headers(),Accept:'application/x-ndjson'},body:JSON.stringify({text,selectedClaims,context}),signal});
+ const response=await fetch('/api/audit',{method:'POST',headers:{...headers(),Accept:'application/x-ndjson'},body:JSON.stringify({text,selectedClaims,context}),signal});
  if(!response.ok){const data=await response.json();const error=Error(data.error||'Request failed');error.retryable=response.status===429||response.status>=500&&response.status!==503;throw error;}
  const reader=response.body.getReader(),decoder=new TextDecoder();let buffer='',result;
  const consume=line=>{if(!line.trim())return;const event=JSON.parse(line);if(event.type==='error')throw Error(event.error);if(event.type==='activity'){activity(event.phase,event.message);$('pending-phase')?.replaceChildren(document.createTextNode(label(event.phase)));}if(event.type==='claims')showPending(event.claims.join(' • '),'Searching');if(event.type==='sources'){for(const source of event.sources){const u=new URL(source.url);if(!['http:','https:'].includes(u.protocol))continue;const a=document.createElement('a');a.href=u.href;a.rel='noopener noreferrer';a.target='_blank';a.textContent=source.title;$('inflight').firstChild?.append(a);}}if(event.type==='claim_result'){onClaim(event.data);activity('Assessing','A claim is ready; remaining research continues.');}if(event.type==='claim_error')activity('Retry needed',event.error);if(event.type==='result')result=event.data;};

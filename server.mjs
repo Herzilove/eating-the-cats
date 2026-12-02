@@ -1,8 +1,9 @@
+import audit from './api/audit.mjs';
 import http from 'node:http';
 import scribeToken from './api/scribe-token.mjs';
 import {readFile} from 'node:fs/promises';
 import check from './api/check.mjs';import transcribe from './api/transcribe.mjs';import status from './api/status.mjs';
-const routes={'/api/scribe-token':scribeToken,'/api/check':check,'/api/transcribe':transcribe,'/api/status':status};
+const routes={'/api/audit':audit,'/api/scribe-token':scribeToken,'/api/check':check,'/api/transcribe':transcribe,'/api/status':status};
 http.createServer(async(req,res)=>{
  res.status=n=>{res.statusCode=n;return res;};res.json=b=>res.end(JSON.stringify(b));
  const path=new URL(req.url,'http://localhost').pathname;
