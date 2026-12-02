@@ -1,4 +1,4 @@
-Claim Auditor — Kami
+Claim Auditor
 Nebius Future Founders Hackathon · Best Use of NVIDIA Nemotron
 
 A moderator can paste a speaker's statement or capture a talk through ElevenLabs Scribe. Claim Auditor extracts checkable assertions, researches each one and streams evidence cards to the editor. Each completed card contains a verdict, a quotation, a source link and the name of the reviewing model. The evaluation page exposes individual outcomes, and three recorded audits can be replayed during a demo.

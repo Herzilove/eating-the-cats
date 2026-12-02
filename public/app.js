@@ -137,7 +137,7 @@ function showTranscript(partial=''){
  $('transcript-interim').textContent=partial;
  preview.scrollTop=preview.scrollHeight;
  if($('transcript-expander').open){
-  const full=$('transcript');full.textContent=[committedText,partial].filter(Boolean).join(' ');full.scrollTop=full.scrollHeight;
+  const full=$('transcript');full.textContent=committedText;full.scrollTop=full.scrollHeight;
  }
 }
 $('transcript-expander').ontoggle=()=>{if($('transcript-expander').open)showTranscript(partialSpeech);};
@@ -151,7 +151,7 @@ function stop(){
  }else old?.close();
  $('mic').disabled=true;$('mic').textContent='● Start listening';$('live').textContent='PAUSED';refresh();
  $('reset').disabled=true;
- setTimeout(()=>{flushTranscript(true);drainResearch();stopping=false;if(!recording){$('mic').disabled=false;refresh();}},1600);
+ setTimeout(()=>{partialSpeech='';showTranscript();flushTranscript(true);drainResearch();stopping=false;if(!recording){$('mic').disabled=false;refresh();}},1600);
 }
 async function startLive(){
  clearTimeout(reconnectTimer);
@@ -182,7 +182,7 @@ async function startLive(){
   const ws=new WebSocket(url);socket=ws;lastCommitAt=Date.now();partialSpeech='';showTranscript();
   const connectionTimer=setTimeout(()=>{if(ws.readyState===WebSocket.CONNECTING){message('Live connection timed out. Please retry.');stop();}},15000);
   ws.onopen=()=>{clearTimeout(connectionTimer);if(!recording||id!==sessionId){ws.close();return;}sourceNode=audioContext.createMediaStreamSource(stream);pcmNode=new AudioWorkletNode(audioContext,'pcm-stream');muteNode=audioContext.createGain();muteNode.gain.value=0;sourceNode.connect(pcmNode);pcmNode.connect(muteNode);muteNode.connect(audioContext.destination);pcmNode.port.onmessage=event=>{if(ws.readyState!==WebSocket.OPEN||!recording)return;if(ws.bufferedAmount>256000){message('Audio connection is too slow. Please retry.');stop();return;}updateInputLevel(event.data);const bytes=new Uint8Array(event.data);let binary='';for(const byte of bytes)binary+=String.fromCharCode(byte);const commit=shouldCommitSpeech();if(commit)lastCommitAt=Date.now();ws.send(JSON.stringify({message_type:'input_audio_chunk',audio_base_64:btoa(binary),sample_rate:rate,...(commit?{commit:true}:{})}));};recordingStarted=Date.now();$('live').textContent='LIVE';message('Listening continuously. Statements are queued for checking while you speak.');stopTimer=setTimeout(stop,Math.max(1,Number($('duration').value)*60000-recordedMs));};
-  ws.onmessage=event=>{if(id!==sessionId)return;let data;try{data=JSON.parse(event.data);}catch{return;}if(data.message_type==='partial_transcript'){partialSpeech=data.text||'';showTranscript(partialSpeech);}else if(data.message_type==='committed_transcript'){lastCommitAt=Date.now();partialSpeech='';const text=(data.text||'').trim();if(text){if(!pendingText.trim())pendingSince=Date.now();committedText=[committedText,text].filter(Boolean).join(' ');pendingText=[pendingText,text].filter(Boolean).join(' ');persist();showTranscript();scheduleResearch();}}else if(/error|exceeded|rate_limited|throttled|unaccepted|overflow|exhausted/.test(data.message_type||'')){message(`ElevenLabs: ${data.error||data.message_type}. Check Speech to Text access and credits.`);stop();}};
+  ws.onmessage=event=>{if(id!==sessionId)return;let data;try{data=JSON.parse(event.data);}catch{return;}if(data.message_type==='partial_transcript'){partialSpeech=data.text||'';showTranscript(partialSpeech);}else if(data.message_type==='committed_transcript'){lastCommitAt=Date.now();partialSpeech='';const text=(data.text||'').trim();if(text){if(!pendingText.trim())pendingSince=Date.now();committedText=[committedText,text].filter(Boolean).join(' ');pendingText=[pendingText,text].filter(Boolean).join(' ');persist();scheduleResearch();}showTranscript();}else if(/error|exceeded|rate_limited|throttled|unaccepted|overflow|exhausted/.test(data.message_type||'')){message(`ElevenLabs: ${data.error||data.message_type}. Check Speech to Text access and credits.`);stop();}};
   ws.onerror=()=>{if(id===sessionId){message('ElevenLabs live connection failed. Check Speech to Text permissions and credits.');stop();}};
   ws.onclose=()=>{clearTimeout(connectionTimer);if(id===sessionId&&recording){gaps.push(new Date().toISOString());message('Connection lost. A gap was recorded. Press Start listening to resume.');stop();reconnect();}};
  }catch(error){if(id===sessionId){const errors={NotAllowedError:'Microphone access was blocked. Allow the microphone in your browser site settings, then try again.',NotFoundError:'No microphone was found. Connect or enable a microphone and try again.',OverconstrainedError:'The selected microphone is unavailable. Choose another input or System default microphone.',NotReadableError:'The microphone is unavailable or being used by another app. Close the other recording app and retry.'};message(errors[error.name]||error.message||'Could not start microphone.');stop();}}

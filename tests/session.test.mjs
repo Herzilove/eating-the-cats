@@ -88,7 +88,8 @@ test('Interim words update immediately without rewriting the collapsed transcrip
  assert.equal(b.get('transcript-preview').scrollTop,900);
  assert.equal(b.get('transcript').textContent,'');
  vm.runInContext("partialSpeech='Revised words';",b.context);b.get('transcript-expander').open=true;b.get('transcript-expander').ontoggle();
- assert.ok(b.get('transcript').textContent.endsWith('Revised words'));
+ assert.ok(!b.get('transcript').textContent.includes('Revised words'));
+ assert.equal(b.get('transcript-interim').textContent,'Revised words');
  assert.ok(b.get('transcript').textContent.length>10000);
 });
 

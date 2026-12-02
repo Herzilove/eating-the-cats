@@ -1,6 +1,6 @@
 # Claim Auditor
 
-Kami's entry for the Nebius Future Founders Hackathon. Newsrooms and event moderators can paste text or capture a speaker with ElevenLabs. The live feed shows the model, verdict, quotation and source for each completed audit.
+An entry for the Nebius Future Founders Hackathon. Newsrooms and event moderators can paste text or capture a speaker with ElevenLabs. The live feed shows the model, verdict, quotation and source for each completed audit.
 
 ## Run locally
 

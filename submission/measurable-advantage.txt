@@ -1,3 +1,5 @@
 On 2 December 2026, Nemotron Lightning and Nemotron 3.5 Super VL produced 30 correct verdicts and 30 validated quotes on 30 curated English claims. GPT-OSS 120B produced 23 correct verdicts and 27 validated quotes. Both pipelines chose their own live Tavily searches. GPT-OSS had the lower median wall time (5.20 s versus 17.58 s) and model cost ($0.01795 versus $0.04955 across 30 inputs). Costs use reported usage and Nebius public prices, excluding search and transcription. Quotation matching checks the selected snippet. The sample is small and the run evaluates complete pipelines.
 
 Proof and individual records: https://github.com/Herzilove/eating-the-cats/blob/codex/claim-auditor/public/eval-results.json
+
+A separate blind comparison fixed 12 claims across four external NVIDIA investor slides before inference. Nemotron 3.5 Super VL and Gemma 3 27B each scored 8/12. Three malformed Nemotron responses counted as misses. Both models saw identical slide pixels and claim text. The jury can inspect every verdict and response time on /eval.
