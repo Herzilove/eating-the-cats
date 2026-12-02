@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFile} from 'node:fs/promises';
 import {ResearchQueue} from '../public/queue.js';
-function element(){return {value:'',textContent:'',checked:false,disabled:false,hidden:false,children:[],dataset:{},attrs:{},append(...items){this.children.push(...items);},prepend(...items){this.children.unshift(...items);},replaceChildren(...items){this.children=items;},setAttribute(k,v){this.attrs[k]=v;},classList:{toggle(){return true;}}};}
+function element(){return {value:'',textContent:'',checked:false,disabled:false,hidden:false,children:[],dataset:{},attrs:{},remove(){},append(...items){this.children.push(...items);},prepend(...items){this.children.unshift(...items);},replaceChildren(...items){this.children=items;},setAttribute(k,v){this.attrs[k]=v;},classList:{toggle(){return true;}}};}
 async function browser(){
  const elements=new Map();const get=id=>{if(!elements.has(id))elements.set(id,element());return elements.get(id);};get('duration').value='30';get('budget').value='20';
  const speakers=['Speaker A','Speaker B',''].map(name=>({...element(),dataset:{speaker:name}}));const views=['live','evidence','panel'].map(name=>({...element(),dataset:{view:name}}));
@@ -175,4 +175,17 @@ test('Summary deduplicates streamed results, keeps cited sources and exposes unf
 test('Save button enables device persistence and does not report success on storage failure',async()=>{
  const b=await browser();b.get('save-session').onclick();assert.equal(b.get('save-local').checked,true);assert.equal(b.storage.size,1);assert.match(b.get('message').textContent,/Session saved/);
  b.get('save-local').checked=false;b.context.localStorage.setItem=()=>{throw Error('full');};b.get('save-session').onclick();assert.equal(b.get('save-local').checked,false);assert.match(b.get('message').textContent,/full or unavailable/);
+});
+test('A later section starts while the earlier research stream is open',async()=>{
+ const b=await browser(), pending=[];
+ b.context.fetch=async(path,options)=>new Promise(resolve=>pending.push({resolve,text:JSON.parse(options.body).text}));
+ vm.runInContext("queue.enqueue('First sentence','A')",b.context);
+ const first=vm.runInContext('drainResearch()',b.context);
+ vm.runInContext("queue.enqueue('Second sentence','A')",b.context);
+ const second=vm.runInContext('drainResearch()',b.context);
+ assert.deepEqual(pending.map(x=>x.text),['First sentence','Second sentence']);
+ vm.runInContext('queue.paused=true',b.context);
+ for(const call of pending)call.resolve({ok:false,status:400,json:async()=>({error:'Stopped'})});
+ await Promise.all([first,second]);
+ assert.equal(vm.runInContext('workers.size',b.context),0);
 });

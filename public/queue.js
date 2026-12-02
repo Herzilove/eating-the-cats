@@ -23,7 +23,8 @@ export class ResearchQueue {
   enqueueClaims(text,speaker,claims,parent){
     for(let i=0;i<claims.length;i+=3){const selectedClaims=claims.slice(i,i+3);const section={id:this.sections.length+1,text,speaker,selectedClaims,parent,context:this.sections.find(s=>s.id===parent)?.context||'',key:JSON.stringify([speaker,text,selectedClaims]),status:'Waiting',createdAt:new Date().toISOString()};this.sections.push(section);this.items.push(section);}
   }
-  get current(){return this.items.find(item=>!item.retryBlocked&&(!item.retryAt||item.retryAt<=Date.now()));}
+  get current(){return this.nextAvailable();}
+  nextAvailable(active){return this.items.find(item=>!active?.has(item)&&!item.retryBlocked&&(!item.retryAt||item.retryAt<=Date.now()));}
   fail(item,retryable=true){
     item.failures=(item.failures||0)+1;
     item.retryBlocked=!retryable||item.failures>2;

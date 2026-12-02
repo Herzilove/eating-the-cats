@@ -1,7 +1,8 @@
 import {ResearchQueue} from './queue.js';
 const $=id=>document.getElementById(id);
 let busy=false,recording=false,stopping=false,stream,stopTimer,socket,audioContext,sourceNode,pcmNode,muteNode;
-let committedText='',pendingText='',researchTimer,sessionId=0,audioRate=16000,requestController;
+let committedText='',pendingText='',researchTimer,sessionId=0,audioRate=16000;
+const workers=new Map();
 const queue=new ResearchQueue(),seenClaims=new Set();
 let pendingCards=[],retryTimer;
 let lastCommitAt=0,partialSpeech='',pendingSince=0;
@@ -30,7 +31,7 @@ function updateSession(){
  for(const [name,stats] of Object.entries(speakerStats)){const row=document.createElement('article');row.className='speaker-stat';const title=document.createElement('h3');title.textContent=name;row.append(title);for(const verdict of ['Supported','Contradicted','Needs Context','Unverified']){const p=document.createElement('p');p.textContent=verdict+': '+(stats[verdict]||0);row.append(p);}$('speaker-stats').append(row);}
  persist();
 }
-function showPending(text,phase){const card=document.createElement('article');card.className='claim pending-claim';const label=document.createElement('span');label.id='pending-phase';label.className='badge';label.textContent=uiLabels[phase]||phase;const p=document.createElement('p');p.textContent=text;card.append(label,p);$('inflight').replaceChildren(card);}
+function showPending(text,phase){const card=document.createElement('article');card.className='claim pending-claim';const label=document.createElement('span');label.className='badge';label.textContent=uiLabels[phase]||phase;const p=document.createElement('p');p.textContent=text;card.append(label,p);$('inflight').append(card);return {card,label,p};}
 
 const counts={'Supported':0,'Contradicted':0,'Needs Context':0,'Unverified':0};
 const message=s=>$('message').textContent=s;
@@ -92,11 +93,11 @@ function render(data,speaker,remember=true){
  }
  refresh();
 }
-async function research(text,signal,onClaim=()=>{},selectedClaims,context){
- const response=await fetch('/api/audit',{method:'POST',headers:{...headers(),Accept:'application/x-ndjson'},body:JSON.stringify({text,selectedClaims,context}),signal});
+async function research(text,signal,onClaim=()=>{},selectedClaims,context,pending,deck){
+ const response=await fetch('/api/audit',{method:'POST',headers:{...headers(),Accept:'application/x-ndjson'},body:JSON.stringify({text,selectedClaims,context,deck}),signal});
  if(!response.ok){const data=await response.json();const error=Error(data.error||'Request failed');error.retryable=response.status===429||response.status>=500&&response.status!==503;throw error;}
  const reader=response.body.getReader(),decoder=new TextDecoder();let buffer='',result;
- const consume=line=>{if(!line.trim())return;const event=JSON.parse(line);if(event.type==='error')throw Error(event.error);if(event.type==='activity'){activity(event.phase,event.message);$('pending-phase')?.replaceChildren(document.createTextNode(label(event.phase)));}if(event.type==='claims')showPending(event.claims.join(' • '),'Searching');if(event.type==='sources'){for(const source of event.sources){const u=new URL(source.url);if(!['http:','https:'].includes(u.protocol))continue;const a=document.createElement('a');a.href=u.href;a.rel='noopener noreferrer';a.target='_blank';a.textContent=source.title;a.title=event.claim||source.title;$('inflight').firstChild?.append(a);}}if(event.type==='claim_result'){onClaim(event.data);activity('Assessing','A claim is ready; remaining research continues.');}if(event.type==='claim_error')activity('Retry needed',event.error);if(event.type==='result')result=event.data;};
+ const consume=line=>{if(!line.trim())return;const event=JSON.parse(line);if(event.type==='error')throw Error(event.error);if(event.type==='activity'){activity(event.phase,event.message);pending.label.textContent=label(event.phase);}if(event.type==='claims')pending.p.textContent=event.claims.join(' • ')||'No checkable claim in this passage';if(event.type==='sources'){for(const source of event.sources){const u=new URL(source.url);if(!['http:','https:'].includes(u.protocol))continue;const a=document.createElement('a');a.href=u.href;a.rel='noopener noreferrer';a.target='_blank';a.textContent=source.title;a.title=event.claim||source.title;pending.card.append(a);}}if(event.type==='claim_result'){onClaim(event.data);activity('Assessing','A claim is ready; remaining research continues.');}if(event.type==='claim_error')activity('Retry needed',event.error);if(event.type==='result')result=event.data;};
  try{while(true){const {value,done}=await reader.read();buffer+=decoder.decode(value,{stream:!done});let end;while((end=buffer.indexOf('\n'))>=0){consume(buffer.slice(0,end));buffer=buffer.slice(end+1);}if(done)break;}consume(buffer);}finally{reader.releaseLock();}
  if(!result)throw Error('Research connection ended before a result arrived.');return result;
 }
@@ -104,17 +105,18 @@ async function drainResearch(){
  clearTimeout(retryTimer);retryTimer=null;
  clearTimeout(researchTimer);researchTimer=null;
  flushTranscript();
- if(busy||queue.paused){refresh();return;}
- while(queue.current&&!queue.paused){
-  if(requests>=Number($('budget').value)){queue.current.status='Waiting — request limit';queue.paused=true;message('Research allowance reached. Increase the limit, then retry.');refresh();break;}
-  requests++;busy=true;requestController=new AbortController();const deadline=setTimeout(()=>requestController.abort(),292000);const item=queue.current;item.status='Researching';refresh();showPending(item.text,'Detecting');message('Researching the next transcript batch…');
-  try{const data=await research(item.text,requestController.signal,partial=>{item.status='Partial results';render({...partial,inputPassage:item.text},item.speaker);},item.selectedClaims,item.context);render({...data,inputPassage:item.text},item.speaker);item.status=data.deferred?.length?'Claims queued':data.claims.length?'Assessed':'No checkable claim detected';queue.acknowledge(item);if(data.deferred?.length)queue.enqueueClaims(item.text,item.speaker,data.deferred,item.id);$('inflight').replaceChildren();activity('Complete',data.claims.length?'Assessment complete. Review the linked evidence.':'No checkable claims found.');message('Assessment complete.');}
+ if(workers.size>=2||queue.paused){refresh();return;}
+ let item;
+ while(workers.size<2&&!queue.paused&&(item=queue.nextAvailable(workers))){
+  if(requests>=Number($('budget').value)){item.status='Waiting — request limit';queue.paused=true;message('Research allowance reached. Increase the limit, then retry.');refresh();break;}
+  requests++;busy=true;const controller=new AbortController();workers.set(item,controller);const deadline=setTimeout(()=>controller.abort(),292000);item.status='Researching';refresh();const pending=showPending(item.text,'Detecting');message('Researching the next transcript batch…');
+  try{const data=await research(item.text,controller.signal,partial=>{item.status='Partial results';render({...partial,inputPassage:item.text},item.speaker);},item.selectedClaims,item.context,pending,$('event-deck').value);render({...data,inputPassage:item.text},item.speaker);item.status=data.deferred?.length?'Claims queued':data.claims.length?'Assessed':'No checkable claim detected';queue.acknowledge(item);if(data.deferred?.length)queue.enqueueClaims(item.text,item.speaker,data.deferred,item.id);pending.card.remove();activity('Complete',data.claims.length?'Assessment complete. Review the linked evidence.':'No checkable claims found.');message('Assessment complete.');}
   catch(e){
    if(queue.paused){item.status='Cancelled — retry needed';}
    else{queue.fail(item,e.retryable!==false);activity('Retry needed',item.retryBlocked?'Section retained for manual retry. Other sections continue.':'Temporary failure. This section will retry automatically; other sections continue.');}
-   $('inflight').replaceChildren();message(queue.paused?'Research paused. Text is retained.':item.retryBlocked?'A section needs retry. Other checks continue.':'Retry scheduled. Other checks continue.');
+   pending.card.remove();message(queue.paused?'Research paused. Text is retained.':item.retryBlocked?'A section needs retry. Other checks continue.':'Retry scheduled. Other checks continue.');
   }
-  finally{clearTimeout(deadline);busy=false;requestController=null;refresh();}
+  finally{clearTimeout(deadline);workers.delete(item);busy=workers.size>0;refresh();}
  }
  if(!queue.paused&&queue.retryDelay!==null)retryTimer=setTimeout(drainResearch,queue.retryDelay);
 }
@@ -128,7 +130,7 @@ function flushTranscript(force=false){
 function scheduleResearch(){if(!researchTimer)researchTimer=setTimeout(()=>{researchTimer=null;drainResearch();},250);}
 $('check').onclick=()=>{const text=$('text').value.trim();if(!text){message('Enter a factual statement first.');return;}queue.enqueue(text,$('speaker').value);drainResearch();};
 $('retry').onclick=()=>{if(busy)return;queue.retryFailed();drainResearch();};
-$('cancel').onclick=()=>{clearTimeout(retryTimer);queue.paused=true;requestController?.abort();};
+$('cancel').onclick=()=>{clearTimeout(retryTimer);queue.paused=true;for(const controller of workers.values())controller.abort();};
 $('reset').onclick=()=>{if(busy||recording||stopping)return;clearTimeout(retryTimer);pendingCards=[];history=[];speakerStats={};recordedMs=0;requests=0;gaps=[];reconnects=0;clearTimeout(reconnectTimer);clearTimeout(researchTimer);researchTimer=null;queue.reset();seenClaims.clear();for(const key in counts)counts[key]=0;pendingText='';pendingSince=0;partialSpeech='';committedText='';showTranscript();$('feed').replaceChildren();$('activity').replaceChildren();$('phase').textContent='Ready';refresh();message('Session cleared.');};
 $('display').onclick=()=>{const enabled=document.body.classList.toggle('display-mode');$('display').textContent=enabled?'Exit display mode':'Display mode';$('display').setAttribute('aria-pressed',String(enabled));};
 refresh();
@@ -191,7 +193,7 @@ async function startLive(){
 }
 $('mic').onclick=()=>{if(recording)stop();else startLive();};
 fetch('/api/status').then(r=>r.json()).then(s=>{for(const [key,label] of [['nebius','Token Factory'],['tavily','Tavily'],['elevenlabs','ElevenLabs']]){const span=document.createElement('span');span.textContent=`${s[key]?'●':'○'} ${label}: ${s[key]?'configured':'missing'}`;$('services').append(span);}if($('message').textContent==='Checking service configuration…')message(s.nebius&&s.tavily?'':'Live research is unavailable here. Open Demo to review recorded audits.');}).catch(()=>message('Could not read service configuration.'));
-window.addEventListener('pagehide',()=>{queue.paused=true;clearTimeout(retryTimer);stop();requestController?.abort();});
+window.addEventListener('pagehide',()=>{queue.paused=true;clearTimeout(retryTimer);stop();for(const controller of workers.values())controller.abort();});
 document.querySelectorAll('button[data-view]').forEach(button=>{
  button.onclick=()=>{document.body.dataset.view=button.dataset.view;if(button.dataset.view==='live'){$('verdict-filter').value='all';applyFilter();}document.querySelectorAll('button[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));};
 });
