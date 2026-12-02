@@ -64,3 +64,7 @@ The English Live view shows one published assessment, current detection, a three
 The default live view prioritizes detection, transcript, and evidence. Optional speaker controls are collapsed inside session settings. Finalized speech is queued at sentence boundaries, with an eight-second maximum wait for an unfinished tail; stopping flushes the tail. Research sections are capped at 700 characters and receive up to 1,200 characters of recent same-speaker context. The extraction prompt can recover assertions completed across section boundaries. During continuous partial speech, an audio chunk requests a commit after 20 seconds without a final transcript. Natural VAD commits reset this deadline. This bounds the request cadence, not provider response latency. Recognition and claim recall are not guaranteed; failed research and request limits remain visible and retryable. Smaller sections can consume the existing research allowance faster.
 
 
+
+## Slide review
+
+Open **Compare a spoken claim with a slide** on the home page. Choose a PNG or JPEG up to 2 MB, copy the latest finalized transcript or enter a claim, then compare. The server sends pixels and transcript to Nemotron 3.5 Super VL. The jury example under /demo includes the benchmark slide, a synthesized test utterance transcribed with ElevenLabs Scribe v2, the recorded vision response and a link to run it again.

@@ -12,3 +12,13 @@ try {
   for(const item of demo){const button=document.createElement('button');button.textContent=item.urteil;button.onclick=()=>show(item);document.querySelector('#choices').append(button);}
   show(demo[0]);
 } catch {status.textContent='Recorded audits could not be loaded.';}
+try {
+  const response=await fetch('/jury-slide.json');
+  if(!response.ok)throw Error();
+  const run=await response.json();
+  document.querySelector('#jury-spoken').textContent=run.claim;
+  const target=document.querySelector('#jury-judgment');
+  for(const [tag,value] of [['strong','Slide comparison · '+run.verdict],['p',run.explanation],['small','Recorded · '+run.model+' · '+(run.latencyMs/1000).toFixed(1)+' s']]){
+    const el=document.createElement(tag);el.textContent=value;target.append(el);
+  }
+} catch {document.querySelector('#jury-judgment').textContent='Recorded comparison unavailable.';}

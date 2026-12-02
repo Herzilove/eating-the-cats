@@ -1,0 +1,10 @@
+{
+  "claim": "In this benchmark, Nemotron returned its verdicts faster than the GPT baseline.",
+  "verdict": "contradicted",
+  "evidence": "The slide lists 'Median end-to-end: 17.58 s | 5.20 s'. Based on the first line ('Correct verdicts: Nemotron 30/30 | GPT-OSS 120B 23/30'), the first value corresponds to Nemotron.",
+  "explanation": "The slide shows Nemotron's median end-to-end time as 17.58 seconds, while the GPT-OSS pipeline is 5.20 seconds. Since 17.58 s is greater than 5.20 s, Nemotron was slower, not faster.",
+  "model": "nvidia/Nemotron-3.5-Super-VL",
+  "checkedAt": "2026-12-02T11:52:31.120Z",
+  "latencyMs": 2409,
+  "transcriptionModel": "scribe_v2"
+}
